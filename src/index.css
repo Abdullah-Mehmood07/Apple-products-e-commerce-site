@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: left;
+    border: none;
+    min-height: 100svh;
+    display: block;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #050505; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+  }
+}
+
+@keyframes placeholder-pulse {
+  0%, 100% { opacity: 0.04; }
+  50%       { opacity: 0.13; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+@keyframes planet-shimmer {
+  0%   { box-shadow: 0 0 60px 12px rgba(255,255,255,0.06); }
+  50%  { box-shadow: 0 0 110px 35px rgba(255,255,255,0.13); }
+  100% { box-shadow: 0 0 60px 12px rgba(255,255,255,0.06); }
+}
+
+@keyframes ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.placeholder-pulse { animation: placeholder-pulse 3s ease-in-out infinite; }
+.float-y           { animation: float-y 4s ease-in-out infinite; }
+.planet-shimmer    { animation: planet-shimmer 5s ease-in-out infinite; }
+.ring-spin         { animation: ring-spin 12s linear infinite; }

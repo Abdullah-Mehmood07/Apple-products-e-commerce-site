@@ -1,0 +1,346 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+// ─── Planet data ─────────────────────────────────────────────────────────────
+// `imageSrc` points to /assets/ — drop the real PNG there and it auto-swaps.
+// `color` / `ringColor` drive the CSS-only placeholder sphere when the image
+// is absent.  `parallaxFactor` controls how far each planet drifts on mousemove.
+
+const PLANETS = [
+  {
+    id: 'earth',
+    label: 'Everyday Essentials',
+    sublabel: 'Wearables · Accessories',
+    imageSrc: '/assets/earth.png',
+    size: 260,
+    color: 'rgba(255,255,255,0.92)',
+    ringColor: 'rgba(255,255,255,0.2)',
+    parallaxFactor: 0.04,
+    initialPos: { x: -18, y: 8 },   // % offsets from grid cell centre
+  },
+  {
+    id: 'mars',
+    label: 'Avant-Garde',
+    sublabel: 'Limited Edition',
+    imageSrc: '/assets/mars.png',
+    size: 200,
+    color: 'rgba(255,255,255,0.7)',
+    ringColor: 'rgba(255,255,255,0.12)',
+    parallaxFactor: 0.065,
+    initialPos: { x: 22, y: -10 },
+  },
+  {
+    id: 'saturn',
+    label: 'Haute Couture',
+    sublabel: 'Bespoke · Tailored',
+    imageSrc: '/assets/saturn.png',
+    size: 300,
+    color: 'rgba(255,255,255,0.55)',
+    ringColor: 'rgba(255,255,255,0.08)',
+    parallaxFactor: 0.028,
+    initialPos: { x: 6, y: 14 },
+  },
+  {
+    id: 'void',
+    label: 'The Void Collection',
+    sublabel: 'Season 0 · Archive',
+    imageSrc: '/assets/void.png',
+    size: 170,
+    color: 'rgba(255,255,255,0.35)',
+    ringColor: 'rgba(255,255,255,0.06)',
+    parallaxFactor: 0.09,
+    initialPos: { x: -8, y: -16 },
+  },
+]
+
+// ─── Single planet card ───────────────────────────────────────────────────────
+
+function Planet({ planet, index, planetRef }) {
+  const { label, sublabel, imageSrc, size, color, ringColor, initialPos } = planet
+
+  return (
+    <div
+      ref={planetRef}
+      data-index={index}
+      className="planet-card relative flex flex-col items-center justify-center cursor-pointer group"
+      style={{
+        transform: `translate(${initialPos.x}%, ${initialPos.y}%)`,
+        willChange: 'transform',
+      }}
+    >
+      {/* ── Planet sphere (CSS-only, swaps to <img> when asset exists) ─── */}
+      <div className="relative" style={{ width: size, height: size }}>
+
+        {/* Outer atmospheric glow */}
+        <div
+          className="absolute rounded-full planet-shimmer"
+          style={{
+            inset: -24,
+            background: `radial-gradient(ellipse at 35% 35%, ${color} 0%, transparent 65%)`,
+            opacity: 0.08,
+            filter: 'blur(20px)',
+          }}
+        />
+
+        {/* Main sphere */}
+        <div
+          className="absolute inset-0 rounded-full transition-transform duration-700 group-hover:scale-105"
+          style={{
+            background: `radial-gradient(ellipse at 32% 28%, rgba(255,255,255,0.9) 0%, ${color} 30%, rgba(0,0,0,0.9) 70%, #050505 100%)`,
+            boxShadow: `inset -${size * 0.15}px -${size * 0.1}px ${size * 0.3}px rgba(0,0,0,0.8), 0 0 ${size * 0.25}px ${size * 0.04}px rgba(255,255,255,0.06)`,
+          }}
+        />
+
+        {/* Surface texture overlay */}
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              'repeating-linear-gradient(12deg, transparent 0%, transparent 18%, rgba(255,255,255,0.012) 18.5%, transparent 19%)',
+            mixBlendMode: 'overlay',
+          }}
+        />
+
+        {/* Specular highlight */}
+        <div
+          className="absolute rounded-full"
+          style={{
+            width: size * 0.35,
+            height: size * 0.22,
+            top: size * 0.1,
+            left: size * 0.12,
+            background: 'radial-gradient(ellipse, rgba(255,255,255,0.55) 0%, transparent 75%)',
+            filter: 'blur(4px)',
+          }}
+        />
+
+        {/* Orbital ring */}
+        <div
+          className="absolute ring-spin"
+          style={{
+            inset: -size * 0.18,
+            borderRadius: '50%',
+            border: `1px solid ${ringColor}`,
+            transform: 'rotateX(72deg)',
+          }}
+        />
+
+        {/* Real image — absolutely positioned on top; hides when src 404s */}
+        <img
+          src={imageSrc}
+          alt={label}
+          className="absolute inset-0 w-full h-full object-cover rounded-full opacity-0 group-hover:opacity-0"
+          style={{ mixBlendMode: 'luminosity' }}
+          onLoad={(e) => {
+            // Fade real image in over the CSS placeholder
+            gsap.to(e.currentTarget, { opacity: 1, duration: 0.8, ease: 'power2.inOut' })
+          }}
+          onError={(e) => { e.currentTarget.style.display = 'none' }}
+        />
+      </div>
+
+      {/* ── Label ─────────────────────────────────────────────────────── */}
+      <div className="mt-8 text-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
+        <p className="text-white text-sm tracking-[0.25em] uppercase font-light">{label}</p>
+        <p className="text-white/40 text-xs tracking-[0.2em] uppercase mt-1">{sublabel}</p>
+        <div className="mt-4 h-px w-8 bg-white/20 mx-auto group-hover:w-16 transition-all duration-500" />
+      </div>
+    </div>
+  )
+}
+
+// ─── Main Component ───────────────────────────────────────────────────────────
+
+export default function CategoryPlanets() {
+  const sectionRef  = useRef(null)
+  const containerRef = useRef(null)
+  const headingRef  = useRef(null)
+  const planetRefs  = useRef([])
+
+  // ── Scroll-driven entrance: planets scale + rotate in ──────────────────────
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Section heading
+      gsap.fromTo(
+        headingRef.current,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 75%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      )
+
+      // Staggered planet entrance
+      planetRefs.current.forEach((el, i) => {
+        if (!el) return
+        gsap.fromTo(
+          el,
+          { opacity: 0, scale: 0.3, rotation: -15 + i * 10 },
+          {
+            opacity: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 1.1,
+            ease: 'expo.out',
+            delay: i * 0.12,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 65%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        )
+      })
+
+      // Continuous slow drift as user scrolls through section
+      planetRefs.current.forEach((el, i) => {
+        if (!el) return
+        const dir = i % 2 === 0 ? 1 : -1
+        gsap.to(el, {
+          rotation: dir * 8,
+          scale: 1.08,
+          duration: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.5,
+          },
+        })
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
+  // ── 3-D Parallax mouse effect ───────────────────────────────────────────────
+  useEffect(() => {
+    const section = sectionRef.current
+
+    const handleMouseMove = (e) => {
+      const { left, top, width, height } = section.getBoundingClientRect()
+      // Normalised mouse position: −1 … +1
+      const mx = ((e.clientX - left) / width  - 0.5) * 2
+      const my = ((e.clientY - top)  / height - 0.5) * 2
+
+      planetRefs.current.forEach((el, i) => {
+        if (!el) return
+        const planet = PLANETS[i]
+        const dx = mx * width  * planet.parallaxFactor
+        const dy = my * height * planet.parallaxFactor
+
+        gsap.to(el, {
+          x: dx,
+          y: dy,
+          rotateX: -my * 6,
+          rotateY:  mx * 6,
+          duration: 0.9,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        })
+      })
+    }
+
+    const handleMouseLeave = () => {
+      planetRefs.current.forEach((el) => {
+        if (!el) return
+        gsap.to(el, { x: 0, y: 0, rotateX: 0, rotateY: 0, duration: 1.2, ease: 'elastic.out(1, 0.6)' })
+      })
+    }
+
+    section.addEventListener('mousemove', handleMouseMove)
+    section.addEventListener('mouseleave', handleMouseLeave)
+    return () => {
+      section.removeEventListener('mousemove', handleMouseMove)
+      section.removeEventListener('mouseleave', handleMouseLeave)
+    }
+  }, [])
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen bg-[#050505] overflow-hidden flex flex-col items-center justify-center py-32 px-6"
+    >
+      {/* Deep-space background radial */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 60% at 50% 50%, #0d0d0d 0%, #050505 100%)',
+        }}
+      />
+
+      {/* Star-field dots */}
+      <StarField />
+
+      {/* ── Section heading ─────────────────────────────────────── */}
+      <div ref={headingRef} className="relative z-10 text-center mb-20">
+        <span className="text-white/20 text-xs tracking-[0.5em] uppercase">Phase 02</span>
+        <h2 className="mt-4 text-white font-thin text-[clamp(2rem,5vw,4.5rem)] leading-tight tracking-[0.15em] uppercase">
+          Choose Your<br />
+          <span className="text-white/50">Universe</span>
+        </h2>
+        <p className="mt-4 text-white/30 text-sm tracking-[0.25em] max-w-md mx-auto">
+          Each collection is its own gravity — orbit the one that pulls you.
+        </p>
+      </div>
+
+      {/* ── Planet grid ─────────────────────────────────────────── */}
+      <div
+        ref={containerRef}
+        className="relative z-10 w-full max-w-6xl grid grid-cols-2 lg:grid-cols-4 gap-16 items-center justify-items-center"
+        style={{ perspective: '1200px' }}
+      >
+        {PLANETS.map((planet, i) => (
+          <Planet
+            key={planet.id}
+            planet={planet}
+            index={i}
+            planetRef={(el) => (planetRefs.current[i] = el)}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+// ─── Star-field background ────────────────────────────────────────────────────
+
+function StarField() {
+  // Static star positions generated from a seeded pattern
+  const stars = Array.from({ length: 120 }, (_, i) => ({
+    x: ((i * 137.508 + 17) % 100).toFixed(2),
+    y: ((i * 97.133  + 43) % 100).toFixed(2),
+    r: i % 5 === 0 ? 1.5 : i % 3 === 0 ? 1 : 0.6,
+    o: (0.08 + (i % 7) * 0.04).toFixed(2),
+  }))
+
+  return (
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {stars.map((s, i) => (
+        <circle
+          key={i}
+          cx={`${s.x}%`}
+          cy={`${s.y}%`}
+          r={s.r}
+          fill="white"
+          opacity={s.o}
+        />
+      ))}
+    </svg>
+  )
+}

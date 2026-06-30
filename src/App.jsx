@@ -1,0 +1,85 @@
+import { Routes, Route } from 'react-router-dom'
+import './index.css'
+import Layout from './layouts/Layout'
+
+// Core pages
+import HomePage          from './pages/HomePage'
+import ShopPage          from './pages/ShopPage'
+import ProductPage       from './pages/ProductPage'
+import CartPage          from './pages/CartPage'
+import WorldPage         from './pages/WorldPage'
+import AtelierPage       from './pages/AtelierPage'
+import ContactPage       from './pages/ContactPage'
+
+// Collection
+import NewArrivalsPage   from './pages/NewArrivalsPage'
+import ArchivePage       from './pages/ArchivePage'
+import LimitedEditionPage from './pages/LimitedEditionPage'
+import SeasonalDropPage  from './pages/SeasonalDropPage'
+
+// World / Brand
+import SustainabilityPage from './pages/SustainabilityPage'
+import PressPage         from './pages/PressPage'
+
+// Client
+import AccountPage       from './pages/AccountPage'
+import OrderHistoryPage  from './pages/OrderHistoryPage'
+import SizingGuidePage   from './pages/SizingGuidePage'
+import GiftCardsPage     from './pages/GiftCardsPage'
+
+// Support
+import ShippingPage      from './pages/ShippingPage'
+import FaqPage           from './pages/FaqPage'
+import AuthenticityPage  from './pages/AuthenticityPage'
+
+// Checkout
+import CheckoutPage      from './pages/CheckoutPage'
+
+// Legal
+import PrivacyPage       from './pages/PrivacyPage'
+import TermsPage         from './pages/TermsPage'
+import CookiesPage       from './pages/CookiesPage'
+
+export default function App() {
+  return (
+    <Layout>
+      <Routes>
+        {/* Core */}
+        <Route path="/"                  element={<HomePage />} />
+        <Route path="/shop"              element={<ShopPage />} />
+        <Route path="/product/:id"       element={<ProductPage />} />
+        <Route path="/cart"              element={<CartPage />} />
+        <Route path="/world"             element={<WorldPage />} />
+        <Route path="/atelier"           element={<AtelierPage />} />
+        <Route path="/contact"           element={<ContactPage />} />
+
+        {/* Collection */}
+        <Route path="/shop/new-arrivals"     element={<NewArrivalsPage />} />
+        <Route path="/shop/archive"          element={<ArchivePage />} />
+        <Route path="/shop/limited-edition"  element={<LimitedEditionPage />} />
+        <Route path="/shop/seasonal"         element={<SeasonalDropPage />} />
+
+        {/* Brand */}
+        <Route path="/sustainability"    element={<SustainabilityPage />} />
+        <Route path="/press"             element={<PressPage />} />
+
+        {/* Client */}
+        <Route path="/account"           element={<AccountPage />} />
+        <Route path="/account/orders"    element={<OrderHistoryPage />} />
+        <Route path="/sizing"            element={<SizingGuidePage />} />
+        <Route path="/gift-cards"        element={<GiftCardsPage />} />
+
+        {/* Support */}
+        <Route path="/checkout"          element={<CheckoutPage />} />
+        <Route path="/shipping"          element={<ShippingPage />} />
+        <Route path="/faq"               element={<FaqPage />} />
+        <Route path="/authenticity"      element={<AuthenticityPage />} />
+
+        {/* Legal */}
+        <Route path="/privacy"           element={<PrivacyPage />} />
+        <Route path="/terms"             element={<TermsPage />} />
+        <Route path="/cookies"           element={<CookiesPage />} />
+      </Routes>
+    </Layout>
+  )
+}
