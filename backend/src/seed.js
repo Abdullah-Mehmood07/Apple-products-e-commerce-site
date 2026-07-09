@@ -122,7 +122,7 @@ const products = [
     badge: 'EPIC',
     badgeColor: '#10B981',
     accentHue: '16,185,129',
-    imageSrc: 'https://www.apple.com/v/ipad-pro/aw/images/overview/design/design_hero_startframe__eoh5o859u72a_large.png',
+    imageSrc: 'https://www.apple.com/v/ipad-pro/aw/images/overview/contrast/product-tile/ipad_pro__ed9n4fxunkia_large.jpg',
     videoSrc: '',
     stock: 100,
     specs: [
@@ -148,7 +148,7 @@ const products = [
     badge: 'RARE',
     badgeColor: '#F97316',
     accentHue: '249,115,22',
-    imageSrc: 'https://www.apple.com/v/studio-display-xdr/b/images/overview/design/design_pf__edgw99a5y5yu_large.jpg',
+    imageSrc: 'https://www.apple.com/v/studio-display-xdr/b/images/overview/welcome/hero_static__b1til0h99tf6_large.jpg',
     videoSrc: '',
     stock: 25,
     specs: [
