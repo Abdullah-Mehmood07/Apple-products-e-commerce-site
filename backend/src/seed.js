@@ -70,7 +70,7 @@ const products = [
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
     accentHue: '255,215,0',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/display/display_hero__c32k5z50p94e_large.jpg',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_hero_startframe__edowrcgd860y_large.jpg',
     videoSrc: '',
     stock: 50,
     specs: [

@@ -37,7 +37,7 @@ const PLANETS = [
     id: 'laptops',
     label: 'Laptops',
     sublabel: 'MacBook Pro M4 Max',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/display/display_hero__c32k5z50p94e_large.jpg',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_hero_startframe__edowrcgd860y_large.jpg',
     size: 270,
     color: 'rgba(255,215,0,0.65)',
     ringColor: 'rgba(255,215,0,0.10)',
