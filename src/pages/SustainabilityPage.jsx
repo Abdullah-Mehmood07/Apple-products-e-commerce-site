@@ -314,7 +314,7 @@ export default function SustainabilityPage() {
             },
             {
               title: 'Designed for Longevity',
-              body: 'Every product is engineered to outlast its category. Genuine spare parts are stocked and available for a minimum of fifteen years post-purchase.',
+              body: 'Apple products are built to last and supported with software updates for years longer than the industry average. Apple\'s Self Repair program ensures parts remain available.',
             },
             {
               title: 'Packaging',
@@ -376,7 +376,7 @@ export default function SustainabilityPage() {
               className="text-white/40 font-light leading-relaxed"
               style={{ fontSize: '15px', maxWidth: '56ch' }}
             >
-              Every object sold by NOIR arrives with a complete material passport — a document tracing each component from its extraction point through manufacture and delivery. We publish supplier lists annually and invite independent verification of any claim. Opacity is not an option.
+              Every Apple product sold by NOIR comes with Apple's publicly documented environmental reports — covering material sourcing, recycled content, carbon footprint, and supply chain audits. Apple publishes a Product Environmental Report for every device. We link to the relevant report on each product page. Opacity is not an option.
             </p>
           </div>
 

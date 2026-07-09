@@ -222,7 +222,7 @@ export default function HeroVideoScrub() {
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px w-12 bg-white/30" />
             <span className="text-white/40 text-xs tracking-[0.4em] uppercase">
-              New Collection 2025
+              Apple Collection 2025
             </span>
             <div className="h-px w-12 bg-white/30" />
           </div>
@@ -243,7 +243,7 @@ export default function HeroVideoScrub() {
             className="mt-8 text-white/40 text-sm tracking-[0.3em] uppercase max-w-sm"
             style={{ willChange: 'transform, opacity' }}
           >
-            Crafted for those who demand perfection
+            Curated for those who demand perfection
           </p>
 
           {/* CTA */}

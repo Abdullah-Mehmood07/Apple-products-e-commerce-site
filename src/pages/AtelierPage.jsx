@@ -8,40 +8,40 @@ gsap.registerPlugin(ScrollTrigger)
 const PROCESS_STEPS = [
   {
     step: '001',
-    title: 'Concept & Research',
+    title: 'Research & Selection',
     duration: '3–6 months',
-    body: 'Every object begins as a question. We interrogate the category, the material, the user — until we understand precisely what is missing from the world and why.',
+    body: 'Every product begins as a question. We interrogate the category until we understand precisely what belongs in the collection and why. Most candidates are rejected.',
   },
   {
     step: '002',
-    title: 'Material Selection',
-    duration: '2–4 months',
-    body: 'We evaluate materials globally. Aerospace-grade aluminium from Osaka. Beryllium drivers from a single Swiss facility. Hall-effect sensors sourced direct from the engineers who invented them.',
+    title: 'Apple Partnership',
+    duration: 'Ongoing',
+    body: 'All products are sourced directly through Apple\'s authorized reseller network. No grey market. No unverifiable supply chains. Every unit traceable to Apple\'s own manufacturing record.',
   },
   {
     step: '003',
-    title: 'Prototyping',
-    duration: '4–8 months',
-    body: 'Typically 40–80 prototypes per product. We do not stop at functional. We stop at irreducible — when removing anything would make it worse.',
+    title: 'Inspection',
+    duration: '24–48 hours',
+    body: 'Every unit received is individually inspected before dispatch. Serial verified against Apple\'s activation records. Packaging integrity confirmed. No exceptions.',
   },
   {
     step: '004',
-    title: 'Calibration',
-    duration: '1–2 months',
-    body: 'Every unit is individually tested, calibrated, and signed off by a named technician. The certificate of calibration ships with the product.',
+    title: 'Configuration',
+    duration: '1–2 days',
+    body: 'Personalisation options — engraving, custom configuration, AppleCare+ registration — are handled before the product leaves our hands.',
   },
   {
     step: '005',
     title: 'Delivery',
     duration: '2–4 weeks',
-    body: 'White-glove fulfilment. Temperature-controlled logistics. The packaging is designed to be kept — it is the first experience of the object.',
+    body: 'White-glove fulfilment. Temperature-controlled logistics. Apple\'s original packaging arrives sealed and intact — the unboxing is part of the product.',
   },
 ]
 
 const SPACES = [
-  { label: 'Tokyo', role: 'Founding Studio', desc: 'Where the first question was asked. Still operational.' },
-  { label: 'Berlin', role: 'Material Lab', desc: 'R&D facility. All material testing and long-cycle durability work.' },
-  { label: 'Zürich', role: 'Calibration Centre', desc: 'Precision calibration for optical and audio instruments.' },
+  { label: 'London', role: 'Curation HQ', desc: 'Where product decisions are made. The standard is set here.' },
+  { label: 'Dubai', role: 'Fulfilment Centre', desc: 'Inspection, configuration, and white-glove dispatch for the region.' },
+  { label: 'Online', role: 'Global', desc: 'Worldwide delivery. Every product, everywhere, to the same standard.' },
 ]
 
 export default function AtelierPage() {
@@ -81,12 +81,12 @@ export default function AtelierPage() {
       >
         <p className="text-white/20 text-[10px] tracking-[0.6em] uppercase mb-5">The Atelier</p>
         <h1 className="text-white font-thin text-[clamp(2.8rem,7vw,6.5rem)] leading-none tracking-[0.08em] uppercase max-w-2xl">
-          Where Objects<br />
-          <span className="text-white/25">Become Inevitable</span>
+          Where Products<br />
+          <span className="text-white/25">Earn Their Place</span>
         </h1>
         <p className="mt-8 text-white/35 text-sm leading-relaxed max-w-lg">
-          The atelier is not a factory. It is a place of inquiry. Each object passes through hands
-          that understand what they are touching and why it must be exactly this way and no other.
+          The atelier is not a factory. It is a place of judgment. Each Apple product passes through
+          hands that understand what they are handling and why it must meet exactly this standard and no lower.
         </p>
       </div>
 
@@ -139,10 +139,10 @@ export default function AtelierPage() {
         <div className="max-w-2xl">
           <p className="text-white/20 text-[10px] tracking-[0.5em] uppercase mb-8">On Craft</p>
           <blockquote className="text-white/60 text-xl md:text-2xl font-thin leading-relaxed tracking-wide border-l border-white/15 pl-8">
-            "We do not romanticise handcraft for its own sake. We use machines where machines are precise
-            and hands where hands are precise. The standard is the thing — not the method."
+            "We do not carry a product because it is popular. We carry it because removing it from the
+            collection would leave an absence that nothing else could fill. That is the standard."
           </blockquote>
-          <p className="mt-6 text-white/30 text-sm">— Founding principle, NOIR Atelier, 2019</p>
+          <p className="mt-6 text-white/30 text-sm">— Founding principle, NOIR, 2019</p>
         </div>
       </div>
 
@@ -154,14 +154,14 @@ export default function AtelierPage() {
       >
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
-            <p className="text-white/20 text-[10px] tracking-[0.5em] uppercase mb-4">Private Commission</p>
+            <p className="text-white/20 text-[10px] tracking-[0.5em] uppercase mb-4">Bespoke Configuration</p>
             <h2 className="text-white font-thin text-2xl md:text-3xl tracking-[0.1em] uppercase leading-tight">
-              A specific problem.<br />
-              <span className="text-white/35">A singular solution.</span>
+              Your setup.<br />
+              <span className="text-white/35">Precisely configured.</span>
             </h2>
             <p className="mt-4 text-white/30 text-sm leading-relaxed max-w-md">
-              We accept a limited number of private commissions each year for clients who require
-              an object that does not yet exist. Enquiries by introduction only.
+              We offer bespoke configuration, engraving, and AppleCare+ setup for clients who
+              want their products ready from day one. Enquire for availability.
             </p>
           </div>
           <Link

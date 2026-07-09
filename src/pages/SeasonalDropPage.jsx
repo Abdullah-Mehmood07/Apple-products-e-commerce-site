@@ -160,7 +160,7 @@ export default function SeasonalDropPage() {
               backgroundClip: 'text',
             }}
           >
-            The Void
+            The Apple
           </h1>
           <h2
             className="font-thin leading-none tracking-[0.06em] uppercase"
@@ -169,16 +169,16 @@ export default function SeasonalDropPage() {
               color: 'rgba(255,255,255,0.12)',
             }}
           >
-            Season
+            Edit
           </h2>
         </div>
 
         <div ref={heroBodyRef} className="mt-12 max-w-lg" style={{ opacity: 0 }}>
           <p className="text-white/35 text-sm leading-relaxed tracking-wide mb-4">
-            This season begins in absence. The Void Season is an edit of objects chosen not for what they add, but for what they remove — noise, friction, compromise. Each piece was selected because it made a room quieter and a life sharper.
+            This season begins in clarity. The Apple Edit is a selection of products chosen not for what they add, but for what they remove — noise, friction, compromise. Each was selected because it made a workflow quieter and a life sharper.
           </p>
           <p className="text-white/20 text-sm leading-relaxed tracking-wide">
-            Four categories. Six objects. A complete environment for those who work without distraction.
+            Six Apple products. A complete environment for those who work without distraction.
           </p>
           <div className="mt-8 flex items-center gap-6">
             <Link
@@ -200,7 +200,7 @@ export default function SeasonalDropPage() {
 
       {/* Featured 2-column */}
       <div className="px-8 md:px-16 py-16 border-b border-white/[0.04]" style={{ position: 'relative', zIndex: 1 }}>
-        <p className="text-white/15 text-[10px] tracking-[0.6em] uppercase mb-10">Featured Objects</p>
+        <p className="text-white/15 text-[10px] tracking-[0.6em] uppercase mb-10">Featured Products</p>
         <div ref={featuredRef} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
           {FEATURED.map(product => (
             <Link

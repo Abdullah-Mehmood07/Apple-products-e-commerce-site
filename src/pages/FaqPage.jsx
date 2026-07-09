@@ -27,22 +27,22 @@ const FAQS = [
       { q: 'What is your return policy?', a: 'We accept returns within 30 days of delivery. Items must be unused, in original packaging, with all accessories and documentation included.' },
       { q: 'How do I initiate a return?', a: 'Email returns@noir.studio with your order number and reason. We will send a prepaid return label within 24 hours. Refunds are processed within 5 business days of receipt.' },
       { q: 'Can I exchange for a different variant?', a: 'Exchanges for a different variant of the same product are processed as a return and new order. Stock permitting, we can reserve the replacement variant during the exchange process.' },
-      { q: 'Are there non-returnable items?', a: 'Custom commissions, opened in-ear audio accessories (for hygiene reasons), and items with broken tamper seals are non-returnable.' },
+      { q: 'Are there non-returnable items?', a: 'Opened AirPods Max (for hygiene reasons) and any product with a broken Apple seal are non-returnable. All other products must be returned in original, sealed condition.' },
     ],
   },
   {
     category: 'Product & Technical',
     items: [
       { q: 'Do products come with a warranty?', a: 'All Apple products include a 1-year limited warranty with option to extend via AppleCare+. AppleCare+ for MacBook Pro covers up to 3 years. Warranties are registered to the original purchaser.' },
-      { q: 'Can I get my product serviced?', a: 'Yes. We offer lifetime servicing through our ateliers in Tokyo and Berlin. Service appointments are booked through the account dashboard or by contacting us directly.' },
-      { q: 'Are spare parts available?', a: 'Spare parts are stocked for a minimum of 15 years from the date of last production run. Parts can be ordered through your account or via our atelier.' },
-      { q: 'Where are products manufactured?', a: 'All products are assembled in our Berlin atelier. Individual components are sourced globally from specialist suppliers — full provenance is documented and available on request.' },
+      { q: 'Can I get my product serviced?', a: 'Yes. All Apple products can be serviced at any Apple Store or Apple Authorized Service Provider globally. We can assist with directing you to the nearest service location.' },
+      { q: 'Are spare parts available?', a: 'Spare parts for Apple products are available through Apple\'s Self Repair program and Authorized Service network. Apple supports products with parts for a minimum of 5–7 years.' },
+      { q: 'Where are products manufactured?', a: 'All products are manufactured by Apple. NOIR sources exclusively through Apple\'s authorized reseller network — every unit is new, sealed, and covered by Apple\'s standard warranty.' },
     ],
   },
   {
     category: 'Authenticity & Care',
     items: [
-      { q: 'How do I verify my product is genuine?', a: 'Enter your product serial number at /authenticity. Every genuine NOIR object has a unique serial etched on the underside, with a matching entry in our provenance database.' },
+      { q: 'How do I verify my product is genuine?', a: 'Enter your Apple serial number at /authenticity to confirm it is NOIR-authorized stock. For full Apple verification, visit support.apple.com — Apple\'s serial lookup confirms warranty status, model, and authenticity.' },
       { q: 'How should I care for my product?', a: 'Care instructions are included in the product documentation. Generally: avoid abrasive cleaners, store in the included case when not in use, and avoid extreme temperatures.' },
       { q: 'What should I do if I receive a damaged product?', a: 'Document the damage with photos immediately upon opening, before any further handling. Contact us within 48 hours and we will arrange replacement or repair at no cost.' },
     ],

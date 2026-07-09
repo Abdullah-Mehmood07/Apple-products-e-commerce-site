@@ -153,7 +153,7 @@ export default function ArchivePage() {
           Archive
         </h1>
         <p ref={descRef} className="mt-4 text-white/30 text-sm tracking-wide max-w-md" style={{ opacity: 0 }}>
-          Objects that defined a season. Available while stock persists.
+          Apple products that defined a season. Available while stock persists.
         </p>
       </div>
 
@@ -172,7 +172,7 @@ export default function ArchivePage() {
           }}
         />
         <p className="text-white/30 text-[10px] tracking-[0.35em] uppercase font-mono">
-          Archived objects ship from reserve stock. No restocking.
+          Archived products ship from reserve stock. No restocking.
         </p>
       </div>
 

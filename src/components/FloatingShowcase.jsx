@@ -4,50 +4,46 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// ─── Product data ─────────────────────────────────────────────────────────────
-// Drop real images into /assets/ — the <img> onLoad handler fades them in
-// over the glassmorphism placeholder automatically.
-
 const PRODUCTS = [
   {
-    id: 'ob-01',
-    name: 'Obsidian — 01',
-    tagline: 'The silhouette redefined',
-    imageSrc: '/assets/product-obsidian-01.png',
-    price: '$1,290',
+    id: 'airpods-max',
+    name: 'AirPods Max',
+    tagline: 'Over-ear headphones, reimagined',
+    imageSrc: '/assets/airpods-max.png',
+    price: '$549',
     specs: [
-      { label: 'Material', value: 'Japanese Selvedge' },
-      { label: 'Origin',   value: 'Kyoto, Japan' },
-      { label: 'Edition',  value: 'Limited 120 pcs' },
-      { label: 'Weight',   value: '280 gsm' },
+      { label: 'Driver',   value: '40 mm Apple-designed' },
+      { label: 'Chip',     value: 'Apple H2' },
+      { label: 'ANC',      value: 'Adaptive Transparency' },
+      { label: 'Battery',  value: '30 h (ANC on)' },
     ],
     floatDelay: 0,
   },
   {
-    id: 'ob-02',
-    name: 'Cipher — 02',
-    tagline: 'Absence as ornament',
-    imageSrc: '/assets/product-cipher-02.png',
-    price: '$980',
+    id: 'iphone-16-pro-max',
+    name: 'iPhone 16 Pro Max',
+    tagline: 'A18 Pro. Built for Apple Intelligence.',
+    imageSrc: '/assets/iphone-16-pro-max.png',
+    price: '$1,199',
     specs: [
-      { label: 'Material', value: 'Merino Boucle' },
-      { label: 'Origin',   value: 'Florence, Italy' },
-      { label: 'Edition',  value: 'Open run' },
-      { label: 'Weight',   value: '320 gsm' },
+      { label: 'Chip',     value: 'A18 Pro (3nm)' },
+      { label: 'Display',  value: '6.9" Super Retina XDR' },
+      { label: 'Camera',   value: '48 MP Fusion + 5× Tele' },
+      { label: 'Build',    value: 'Grade 5 Titanium' },
     ],
     floatDelay: 0.6,
   },
   {
-    id: 'ob-03',
-    name: 'Void — 03',
-    tagline: 'Wear the negative space',
-    imageSrc: '/assets/product-void-03.png',
-    price: '$2,100',
+    id: 'macbook-pro-16-m4-max',
+    name: 'MacBook Pro 16"',
+    tagline: 'M4 Max. Supercharged for pros.',
+    imageSrc: '/assets/macbook-pro-16.png',
+    price: '$3,499',
     specs: [
-      { label: 'Material', value: 'Washi · Cotton blend' },
-      { label: 'Origin',   value: 'Osaka, Japan' },
-      { label: 'Edition',  value: 'Archive 60 pcs' },
-      { label: 'Weight',   value: '210 gsm' },
+      { label: 'Chip',     value: 'Apple M4 Max' },
+      { label: 'GPU',      value: '40-core' },
+      { label: 'Memory',   value: 'Up to 128 GB unified' },
+      { label: 'Battery',  value: 'Up to 24 h' },
     ],
     floatDelay: 1.1,
   },
@@ -327,7 +323,7 @@ export default function FloatingShowcase() {
 
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h2 className="text-white font-thin text-[clamp(2rem,5vw,4.5rem)] leading-tight tracking-[0.1em] uppercase">
-              The Objects<br />
+              The Products<br />
               <span className="text-white/40">Themselves</span>
             </h2>
             <p className="text-white/30 text-sm tracking-[0.2em] max-w-xs md:text-right">

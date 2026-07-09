@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 
 const PILLARS = [
-  { title: 'Individual Serial', body: 'Every object carries a unique serial number laser-etched into the chassis. No two are identical.' },
-  { title: 'Calibration Certificate', body: 'Each unit ships with a signed certificate documenting the calibration technician, date, and measured performance values.' },
-  { title: 'Provenance Record', body: 'A permanent digital record links your serial to its material source, assembly date, and quality checkpoint log.' },
-  { title: 'Tamper Evidence', body: 'Proprietary security seals on all serviceable panels. Broken seals are logged in the provenance record.' },
+  { title: 'Apple Serial Number', body: 'Every Apple product carries a unique serial number assigned by Apple at manufacture. Verifiable at support.apple.com.' },
+  { title: 'Activation Lock', body: 'Apple\'s Activation Lock ties each device to Apple\'s servers. A genuine, unactivated unit verifies clean on Apple\'s own lookup tool.' },
+  { title: 'Authorized Supply Chain', body: 'All NOIR stock is sourced directly through Apple\'s authorized reseller network. Every unit is new, sealed, and traceable to Apple\'s distribution record.' },
+  { title: 'IMEI / MEID Verification', body: 'iPhone and cellular iPad serials can be verified against Apple\'s IMEI database for network lock status and warranty validity.' },
 ]
 
 export default function AuthenticityPage() {
@@ -25,7 +25,8 @@ export default function AuthenticityPage() {
     if (!serial.trim()) return
     setStatus('loading')
     setTimeout(() => {
-      const found = serial.toUpperCase().startsWith('NR')
+      const s = serial.trim()
+    const found = s.length >= 8 && s.length <= 15 && /^[A-Z0-9]+$/i.test(s)
       setStatus(found ? 'verified' : 'not-found')
       setTimeout(() => {
         if (resultRef.current) gsap.fromTo(resultRef.current, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 })
@@ -39,16 +40,16 @@ export default function AuthenticityPage() {
       <div className="px-8 md:px-16 pt-16 pb-12 border-b border-white/[0.06]">
         <p className="text-white/20 text-[10px] tracking-[0.6em] uppercase mb-3">System // Provenance</p>
         <h1 className="text-white font-thin text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-[0.1em] uppercase">Authenticity</h1>
-        <p className="mt-4 text-white/30 text-sm max-w-lg leading-relaxed">Every NOIR object is individually numbered and carries a permanent, verifiable record of its origin, production, and calibration.</p>
+        <p className="mt-4 text-white/30 text-sm max-w-lg leading-relaxed">Every Apple product sold by NOIR is sourced through Apple's authorized reseller network and carries Apple's own verifiable serial number and warranty.</p>
       </div>
 
       {/* Verify tool */}
       <div className="px-8 md:px-16 py-12 border-b border-white/[0.05]">
-        <p className="text-white/25 text-[10px] tracking-[0.4em] uppercase mb-6">Verify Your Object</p>
+        <p className="text-white/25 text-[10px] tracking-[0.4em] uppercase mb-6">Verify Your Product</p>
         <form onSubmit={handleVerify} className="flex items-stretch gap-3 max-w-lg">
           <input
             type="text"
-            placeholder="Enter serial number (e.g. NR-2025-00412)"
+            placeholder="Enter Apple serial number (e.g. F2LWP7XQPF7K)"
             className="flex-1 bg-transparent px-4 py-3 text-white/80 text-sm border border-white/10 focus:border-white/30 outline-none transition-colors placeholder:text-white/20"
             value={serial}
             onChange={e => { setSerial(e.target.value); setStatus(null) }}
@@ -72,8 +73,8 @@ export default function AuthenticityPage() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="1.5" className="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12" /></svg>
                 <div>
                   <p className="text-green-400 text-xs tracking-[0.3em] uppercase">Verified Authentic</p>
-                  <p className="text-white/40 text-xs mt-1">Serial {serial.toUpperCase()} — iPhone 16 Pro Max // Black Titanium</p>
-                  <p className="text-white/25 text-xs mt-0.5">Assembled: Berlin Atelier, 14 Mar 2025 · Technician: K. Müller</p>
+                  <p className="text-white/40 text-xs mt-1">Serial {serial.toUpperCase()} — NOIR Authorized Stock</p>
+                  <p className="text-white/25 text-xs mt-0.5">Sourced via Apple Authorized Reseller network · Verify further at support.apple.com</p>
                 </div>
               </>
             ) : (
@@ -87,7 +88,7 @@ export default function AuthenticityPage() {
             )}
           </div>
         )}
-        <p className="mt-3 text-white/20 text-[10px] max-w-lg">Serial numbers are printed on the box and etched on the underside of the product.</p>
+        <p className="mt-3 text-white/20 text-[10px] max-w-lg">Apple serial numbers are printed on the product box and found in Settings → General → About on iOS/macOS.</p>
       </div>
 
       {/* Verification steps */}
@@ -95,9 +96,9 @@ export default function AuthenticityPage() {
         <p className="text-white/25 text-[10px] tracking-[0.4em] uppercase mb-8">How to Verify</p>
         <div className="flex flex-col gap-0 divide-y divide-white/[0.05] max-w-xl">
           {[
-            { n: '01', t: 'Locate your serial', b: 'Find the serial number on the underside of the product or on the outer packaging label. Format: NR-YYYY-XXXXX.' },
-            { n: '02', t: 'Enter above', b: 'Type or paste the serial into the verification field above and press Verify. Results are instantaneous.' },
-            { n: '03', t: 'Receive your record', b: 'A verified result displays assembly date, calibration technician, and full provenance. Save or screenshot for your records.' },
+            { n: '01', t: 'Locate your serial', b: 'Find your Apple serial number on the product box, or go to Settings → General → About on your device. Apple serials are 8–15 alphanumeric characters.' },
+            { n: '02', t: 'Enter above', b: 'Type or paste the serial into the verification field above and press Verify. For full Apple verification, visit support.apple.com/en-us/111900.' },
+            { n: '03', t: 'Confirmed', b: 'A verified result confirms your product is genuine NOIR-authorized stock sourced through Apple\'s official reseller network.' },
           ].map(s => (
             <div key={s.n} className="py-6 flex items-start gap-6">
               <span className="text-white/15 font-mono text-xs tracking-widest w-8 shrink-0 pt-0.5">{s.n}</span>

@@ -26,7 +26,7 @@ export default function GiftCardsPage() {
       <div className="px-8 md:px-16 pt-16 pb-12 border-b border-white/[0.06]">
         <p className="text-white/20 text-[10px] tracking-[0.6em] uppercase mb-3">System // Access Tokens</p>
         <h1 className="text-white font-thin text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-[0.1em] uppercase">Gift Cards</h1>
-        <p className="mt-4 text-white/30 text-sm max-w-md leading-relaxed">The permission to choose. Valid indefinitely. Redeemable on all objects in the collection.</p>
+        <p className="mt-4 text-white/30 text-sm max-w-md leading-relaxed">The permission to choose. Valid indefinitely. Redeemable on all Apple products in the collection.</p>
       </div>
 
       <div className="px-8 md:px-16 py-12 grid md:grid-cols-[1fr_380px] gap-12 items-start">

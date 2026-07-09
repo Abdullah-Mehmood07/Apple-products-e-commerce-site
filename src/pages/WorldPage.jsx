@@ -9,31 +9,31 @@ const PILLARS = [
   {
     num: '01',
     title: 'Provenance',
-    body: 'Every material is traceable to its origin. Every supplier audited. We do not traffic in ambiguity.',
+    body: 'Every Apple product is sourced directly from Apple\'s authorized supply chain. Full documentation available on request.',
   },
   {
     num: '02',
     title: 'Permanence',
-    body: 'We build for decades, not seasons. Repairability is not a feature — it is a requirement.',
+    body: 'We select products built for decades. Apple\'s software support and repair network ensure longevity beyond the category norm.',
   },
   {
     num: '03',
     title: 'Precision',
-    body: 'Tolerances that exceed specification. Components selected for the one percent, not the ninety.',
+    body: 'Apple\'s engineering tolerances exceed industry specification. Components chosen for the one percent, not the ninety.',
   },
   {
     num: '04',
     title: 'Restraint',
-    body: 'We add nothing that does not earn its place. The object that says less has more to say.',
+    body: 'We carry only what earns its place. Six products. No compromises. The product that says less has more to say.',
   },
 ]
 
 const TIMELINE = [
-  { year: '2019', event: 'Founded in a Tokyo workshop with three collaborators and a single guiding question: what if a product could be perfect?' },
-  { year: '2021', event: 'First collection released. 200 units. Sold through direct invitation only. Waitlist of 4,000.' },
-  { year: '2022', event: 'Atelier opens in Berlin. Material R&D lab established. Partnership with aerospace-grade aluminium supplier.' },
+  { year: '2019', event: 'NOIR founded with a single guiding question: what if a curated store could carry only products that are genuinely irreplaceable?' },
+  { year: '2021', event: 'First collection launched — handpicked audio and device products. Sold through direct invitation only.' },
+  { year: '2022', event: 'Expanded to six product categories. Became an Apple Authorized Reseller.' },
   { year: '2023', event: 'Apple Vision Pro and MacBook Pro M4 Max added to the collection. Recognised by the Red Dot Design Awards. Allocation strictly limited.' },
-  { year: '2025', event: 'NOIR online. Select objects now available without invitation. The waitlist remains.' },
+  { year: '2025', event: 'NOIR online. All six Apple products now available to the public. The standard remains the same.' },
 ]
 
 export default function WorldPage() {
@@ -83,7 +83,7 @@ export default function WorldPage() {
         </h1>
         <p className="mt-8 text-white/35 text-sm leading-relaxed tracking-wide max-w-xl">
           NOIR was founded on a single premise: that the most radical act in a world drowning in
-          objects is to make fewer of them, and make those few perfectly.
+          options is to curate fewer of them, and curate those few perfectly.
         </p>
         <div className="mt-12 w-px h-16 bg-gradient-to-b from-white/20 to-transparent" />
       </div>
@@ -101,9 +101,9 @@ export default function WorldPage() {
             which is almost always less than what it is given."
           </p>
           <p className="mt-6 text-white/30 text-sm leading-relaxed tracking-wide">
-            Every object in this collection exists because removing it from existence would leave
-            a specific absence that nothing else could fill. That is the bar we apply to every
-            design decision, every material choice, every line we draw or choose not to draw.
+            Every product in this collection exists because removing it would leave a specific
+            absence that nothing else could fill. That is the bar we apply to every curation
+            decision, every partnership, every product we choose to carry or choose not to.
           </p>
         </div>
       </div>
@@ -160,8 +160,8 @@ export default function WorldPage() {
           </h2>
           <p className="text-white/35 text-sm leading-relaxed max-w-lg">
             We offset 200% of our carbon output, use only post-consumer recycled packaging,
-            and design every product to be fully disassembled and repaired indefinitely.
-            Sustainability is not a metric — it is architecture.
+            and carry only Apple products — which lead the industry in repairability and
+            environmental transparency. Sustainability is not a metric — it is a selection criterion.
           </p>
           <div className="flex items-center gap-8 mt-4">
             {['Carbon Neutral+', 'Fully Repairable', 'Recycled Packaging', 'Direct Supply Chain'].map(s => (
@@ -178,7 +178,7 @@ export default function WorldPage() {
       <div ref={addRef} className="px-8 md:px-16 py-16 border-t border-white/[0.05] flex flex-col md:flex-row items-center justify-between gap-6" style={{ opacity: 0 }}>
         <div>
           <p className="text-white/50 text-sm tracking-wide">Ready to equip your environment?</p>
-          <p className="text-white/25 text-xs mt-1">Every object ships with a certificate of authenticity.</p>
+          <p className="text-white/25 text-xs mt-1">Every Apple product ships with Apple's certificate of authenticity.</p>
         </div>
         <Link
           to="/shop"

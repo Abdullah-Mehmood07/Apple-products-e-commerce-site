@@ -152,7 +152,7 @@ export default function NewArrivalsPage() {
           New Arrivals
         </h1>
         <p className="mt-4 text-white/30 text-sm tracking-wide max-w-md">
-          First allocations. Fresh from calibration. These objects have not been in the world until now.
+          First allocations. Direct from Apple. These products have not been available in this collection until now.
         </p>
       </div>
 
