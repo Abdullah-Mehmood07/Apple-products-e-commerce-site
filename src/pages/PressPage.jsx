@@ -57,17 +57,17 @@ const awards = [
   {
     year: '2024',
     award: 'Red Dot Award — Product Design',
-    product: 'Obsidian Series Timepiece',
+    product: 'Apple Vision Pro',
   },
   {
     year: '2024',
     award: 'Wallpaper* Design Award',
-    product: 'The Monolith Speaker',
+    product: 'MacBook Pro 16" M4 Max',
   },
   {
     year: '2023',
     award: 'IF Design Award — Best in Class',
-    product: 'Noir Carbon Wallet',
+    product: 'iPhone 16 Pro Max',
   },
 ]
 

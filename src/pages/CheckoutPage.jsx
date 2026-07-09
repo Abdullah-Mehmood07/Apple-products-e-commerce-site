@@ -1,19 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
-import { PRODUCTS } from '../data/products'
+import { useCart } from '../context/CartContext'
 
 const STEPS = ['Delivery', 'Payment', 'Confirm']
-
-const ORDER_ITEMS = [
-  { product: PRODUCTS[0], variant: 'Obsidian', qty: 1 },
-  { product: PRODUCTS[2], variant: 'Stealth',  qty: 1 },
-]
-
-const subtotal = ORDER_ITEMS.reduce((s, { product, qty }) =>
-  s + parseFloat(product.price.replace(/[$,]/g, '')) * qty, 0)
-const shipping = 0
-const total = subtotal + shipping
 const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0 })
 
 // ── Step 1: Delivery ──────────────────────────────────────────────────────────
@@ -250,7 +240,7 @@ function PaymentStep({ delivery, onNext, onBack }) {
 }
 
 // ── Step 3: Confirm ───────────────────────────────────────────────────────────
-function ConfirmStep({ delivery, payment, onBack, onPlace }) {
+function ConfirmStep({ delivery, payment, onBack, onPlace, items, cartTotal }) {
   const [placing, setPlacing] = useState(false)
 
   const handlePlace = () => {
@@ -267,7 +257,7 @@ function ConfirmStep({ delivery, payment, onBack, onPlace }) {
 
         {/* Items */}
         <div className="flex flex-col divide-y divide-white/[0.05]">
-          {ORDER_ITEMS.map(({ product, variant, qty }, i) => (
+          {items.map(({ product, variant, qty }, i) => (
             <div key={i} className="flex items-center gap-4 py-4">
               <div className="w-12 h-14 shrink-0 flex items-center justify-center"
                 style={{ background: `rgba(${product.accentHue},0.07)`, border: `1px solid rgba(${product.accentHue},0.15)` }}>
@@ -311,14 +301,14 @@ function ConfirmStep({ delivery, payment, onBack, onPlace }) {
       {/* Total */}
       <div className="flex flex-col gap-2 py-5 border-t border-white/[0.06]">
         <div className="flex justify-between text-xs text-white/30">
-          <span>Subtotal</span><span className="font-mono">{fmt(subtotal)}</span>
+          <span>Subtotal</span><span className="font-mono">{fmt(cartTotal)}</span>
         </div>
         <div className="flex justify-between text-xs text-white/30">
           <span>Shipping</span><span className="font-mono">Free</span>
         </div>
         <div className="flex justify-between text-sm text-white/80 mt-2 pt-2 border-t border-white/[0.06]">
           <span className="tracking-[0.1em] uppercase">Total</span>
-          <span className="font-light text-base">{fmt(total)}</span>
+          <span className="font-light text-base">{fmt(cartTotal)}</span>
         </div>
       </div>
 
@@ -333,7 +323,7 @@ function ConfirmStep({ delivery, payment, onBack, onPlace }) {
           className="flex-1 py-4 text-xs tracking-[0.4em] uppercase text-black font-light transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
           style={{ background: placing ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.92)' }}
         >
-          {placing ? 'Processing...' : `Place Order · ${fmt(total)}`}
+          {placing ? 'Processing...' : `Place Order · ${fmt(cartTotal)}`}
         </button>
       </div>
 
@@ -387,6 +377,7 @@ function OrderSuccess({ orderNum }) {
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 export default function CheckoutPage() {
+  const { items, cartTotal } = useCart()
   const [step, setStep]         = useState(0)
   const [delivery, setDelivery] = useState(null)
   const [payment, setPayment]   = useState(null)
@@ -472,7 +463,7 @@ export default function CheckoutPage() {
         <div ref={stepRef}>
           {step === 0 && <DeliveryStep onNext={handleDelivery} />}
           {step === 1 && <PaymentStep delivery={delivery} onNext={handlePayment} onBack={handleBack} />}
-          {step === 2 && <ConfirmStep delivery={delivery} payment={payment} onBack={handleBack} onPlace={handlePlace} />}
+          {step === 2 && <ConfirmStep delivery={delivery} payment={payment} onBack={handleBack} onPlace={handlePlace} items={items} cartTotal={cartTotal} />}
         </div>
 
         {/* Order summary sidebar */}
@@ -482,7 +473,7 @@ export default function CheckoutPage() {
           </div>
 
           <div className="flex flex-col divide-y divide-white/[0.04]">
-            {ORDER_ITEMS.map(({ product, variant, qty }, i) => (
+            {items.map(({ product, variant, qty }, i) => (
               <div key={i} className="flex items-center gap-4 px-6 py-4">
                 <div className="w-10 h-12 shrink-0 flex items-center justify-center relative"
                   style={{ background: `rgba(${product.accentHue},0.07)`, border: `1px solid rgba(${product.accentHue},0.15)` }}>
@@ -496,7 +487,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-white/70 text-xs tracking-wide">{product.name}</p>
-                  <p className="text-white/25 text-[10px] mt-0.5">{variant}</p>
+                  <p className="text-white/25 text-[10px] mt-0.5">{variant} · Qty {qty}</p>
                 </div>
                 <p className="text-white/50 text-xs font-mono shrink-0">{product.price}</p>
               </div>
@@ -505,14 +496,14 @@ export default function CheckoutPage() {
 
           <div className="px-6 py-5 border-t border-white/[0.06] flex flex-col gap-2">
             <div className="flex justify-between text-xs text-white/30">
-              <span>Subtotal</span><span className="font-mono">{fmt(subtotal)}</span>
+              <span>Subtotal</span><span className="font-mono">{fmt(cartTotal)}</span>
             </div>
             <div className="flex justify-between text-xs text-white/30">
               <span>Shipping</span><span className="font-mono">Free</span>
             </div>
             <div className="flex justify-between text-sm text-white/80 mt-2 pt-3 border-t border-white/[0.06]">
               <span className="tracking-[0.08em] uppercase text-xs">Total</span>
-              <span className="font-light">{fmt(total)}</span>
+              <span className="font-light">{fmt(cartTotal)}</span>
             </div>
           </div>
 
