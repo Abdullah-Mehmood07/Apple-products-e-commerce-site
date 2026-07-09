@@ -70,7 +70,7 @@ const products = [
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
     accentHue: '255,215,0',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_hero_startframe__edowrcgd860y_large.jpg',
+    imageSrc: 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spaceblack-select-202410?wid=892&hei=820&fmt=jpeg',
     videoSrc: '',
     stock: 50,
     specs: [
