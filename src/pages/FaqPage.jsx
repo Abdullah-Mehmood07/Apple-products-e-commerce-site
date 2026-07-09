@@ -33,7 +33,7 @@ const FAQS = [
   {
     category: 'Product & Technical',
     items: [
-      { q: 'Do products come with a warranty?', a: 'All products carry a 2-year warranty against manufacturing defects. The ARC CHAIR carries a 12-year warranty. Warranties are non-transferable.' },
+      { q: 'Do products come with a warranty?', a: 'All products carry the manufacturer\'s original warranty. The Herman Miller Aeron carries a 12-year warranty. Sennheiser HD 800 S carries 2 years. All warranties are non-transferable.' },
       { q: 'Can I get my product serviced?', a: 'Yes. We offer lifetime servicing through our ateliers in Tokyo and Berlin. Service appointments are booked through the account dashboard or by contacting us directly.' },
       { q: 'Are spare parts available?', a: 'Spare parts are stocked for a minimum of 15 years from the date of last production run. Parts can be ordered through your account or via our atelier.' },
       { q: 'Where are products manufactured?', a: 'All products are assembled in our Berlin atelier. Individual components are sourced globally from specialist suppliers — full provenance is documented and available on request.' },

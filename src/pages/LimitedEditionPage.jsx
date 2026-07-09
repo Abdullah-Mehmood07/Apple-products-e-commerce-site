@@ -10,8 +10,8 @@ const LEGENDARY_PRODUCTS = PRODUCTS.filter(p => p.badge === 'LEGENDARY')
 
 // Hardcoded mock remaining counts per product
 const REMAINING = {
-  'apex-x1': 12,
-  'arc-chair': 7,
+  'sennheiser-hd800s': 12,
+  'herman-miller-aeron': 7,
 }
 
 function LimitedCard({ product, index }) {

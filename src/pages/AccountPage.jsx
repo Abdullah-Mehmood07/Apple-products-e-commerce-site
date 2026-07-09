@@ -191,7 +191,7 @@ export default function AccountPage() {
             NR-2025-0041
           </span>
           <span className="text-white/60 font-light flex-1 text-sm tracking-[0.03em]">
-            Obsidian Series Timepiece
+            Sennheiser HD 800 S — Black
           </span>
           <span className="text-[#C9A84C] border border-[#C9A84C]/30 px-3 py-0.5 text-[9px] tracking-[0.3em] uppercase shrink-0">
             In Transit
@@ -210,7 +210,7 @@ export default function AccountPage() {
             NR-2025-0038
           </span>
           <span className="text-white/60 font-light flex-1 text-sm tracking-[0.03em]">
-            The Monolith Speaker
+            Herman Miller Aeron — Graphite (Size B)
           </span>
           <span className="text-white/50 border border-white/20 px-3 py-0.5 text-[9px] tracking-[0.3em] uppercase shrink-0">
             Delivered

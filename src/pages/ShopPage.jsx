@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { PRODUCTS, CATEGORIES } from '../data/products'
 
@@ -95,7 +95,11 @@ function ProductCard({ product, index }) {
 }
 
 export default function ShopPage() {
-  const [activeCategory, setActiveCategory] = useState('All')
+  const [searchParams] = useSearchParams()
+  const initial = searchParams.get('category') || 'All'
+  const [activeCategory, setActiveCategory] = useState(
+    CATEGORIES.includes(initial) ? initial : 'All'
+  )
   const headerRef = useRef(null)
 
   useEffect(() => {

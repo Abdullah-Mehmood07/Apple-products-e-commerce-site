@@ -32,7 +32,7 @@ const TIMELINE = [
   { year: '2019', event: 'Founded in a Tokyo workshop with three collaborators and a single guiding question: what if a product could be perfect?' },
   { year: '2021', event: 'First collection released. 200 units. Sold through direct invitation only. Waitlist of 4,000.' },
   { year: '2022', event: 'Atelier opens in Berlin. Material R&D lab established. Partnership with aerospace-grade aluminium supplier.' },
-  { year: '2023', event: 'APEX X1 launched. Recognised by the Red Dot Design Awards. Production cap: 500 units annually.' },
+  { year: '2023', event: 'HD 800 S and Alpha 7R V added to the collection. Recognised by the Red Dot Design Awards. Allocation cap: 500 units annually.' },
   { year: '2025', event: 'NOIR online. Select objects now available without invitation. The waitlist remains.' },
 ]
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -11,60 +12,83 @@ gsap.registerPlugin(ScrollTrigger)
 
 const PLANETS = [
   {
-    id: 'earth',
-    label: 'Everyday Essentials',
-    sublabel: 'Wearables · Accessories',
-    imageSrc: '/assets/earth.png',
-    size: 260,
-    color: 'rgba(255,255,255,0.92)',
-    ringColor: 'rgba(255,255,255,0.2)',
+    id: 'audio',
+    label: 'Audio',
+    sublabel: 'Headphones · Speakers',
+    imageSrc: '/assets/planet-audio.png',
+    size: 240,
+    color: 'rgba(255,215,0,0.85)',
+    ringColor: 'rgba(255,215,0,0.18)',
     parallaxFactor: 0.04,
-    initialPos: { x: -18, y: 8 },   // % offsets from grid cell centre
+    initialPos: { x: -10, y: 6 },
   },
   {
-    id: 'mars',
-    label: 'Avant-Garde',
-    sublabel: 'Limited Edition',
-    imageSrc: '/assets/mars.png',
-    size: 200,
-    color: 'rgba(255,255,255,0.7)',
-    ringColor: 'rgba(255,255,255,0.12)',
+    id: 'optics',
+    label: 'Optics',
+    sublabel: 'Cameras · Lenses',
+    imageSrc: '/assets/planet-optics.png',
+    size: 190,
+    color: 'rgba(168,85,247,0.8)',
+    ringColor: 'rgba(168,85,247,0.15)',
     parallaxFactor: 0.065,
-    initialPos: { x: 22, y: -10 },
+    initialPos: { x: 14, y: -8 },
   },
   {
-    id: 'saturn',
-    label: 'Haute Couture',
-    sublabel: 'Bespoke · Tailored',
-    imageSrc: '/assets/saturn.png',
-    size: 300,
-    color: 'rgba(255,255,255,0.55)',
-    ringColor: 'rgba(255,255,255,0.08)',
+    id: 'display',
+    label: 'Display',
+    sublabel: 'Monitors · Panels',
+    imageSrc: '/assets/planet-display.png',
+    size: 270,
+    color: 'rgba(59,130,246,0.75)',
+    ringColor: 'rgba(59,130,246,0.12)',
     parallaxFactor: 0.028,
-    initialPos: { x: 6, y: 14 },
+    initialPos: { x: 6, y: 12 },
   },
   {
-    id: 'void',
-    label: 'The Void Collection',
-    sublabel: 'Season 0 · Archive',
-    imageSrc: '/assets/void.png',
-    size: 170,
-    color: 'rgba(255,255,255,0.35)',
-    ringColor: 'rgba(255,255,255,0.06)',
-    parallaxFactor: 0.09,
-    initialPos: { x: -8, y: -16 },
+    id: 'furniture',
+    label: 'Furniture',
+    sublabel: 'Seating · Workspace',
+    imageSrc: '/assets/planet-furniture.png',
+    size: 210,
+    color: 'rgba(16,185,129,0.78)',
+    ringColor: 'rgba(16,185,129,0.12)',
+    parallaxFactor: 0.05,
+    initialPos: { x: -12, y: -10 },
+  },
+  {
+    id: 'connectivity',
+    label: 'Connectivity',
+    sublabel: 'Docks · Hubs',
+    imageSrc: '/assets/planet-connectivity.png',
+    size: 180,
+    color: 'rgba(249,115,22,0.8)',
+    ringColor: 'rgba(249,115,22,0.14)',
+    parallaxFactor: 0.07,
+    initialPos: { x: 16, y: 8 },
+  },
+  {
+    id: 'input',
+    label: 'Input',
+    sublabel: 'Keyboards · Mice',
+    imageSrc: '/assets/planet-input.png',
+    size: 160,
+    color: 'rgba(236,72,153,0.75)',
+    ringColor: 'rgba(236,72,153,0.12)',
+    parallaxFactor: 0.085,
+    initialPos: { x: -6, y: -14 },
   },
 ]
 
 // ─── Single planet card ───────────────────────────────────────────────────────
 
-function Planet({ planet, index, planetRef }) {
+function Planet({ planet, index, planetRef, onClick }) {
   const { label, sublabel, imageSrc, size, color, ringColor, initialPos } = planet
 
   return (
     <div
       ref={planetRef}
       data-index={index}
+      onClick={onClick}
       className="planet-card relative flex flex-col items-center justify-center cursor-pointer group"
       style={{
         transform: `translate(${initialPos.x}%, ${initialPos.y}%)`,
@@ -89,8 +113,8 @@ function Planet({ planet, index, planetRef }) {
         <div
           className="absolute inset-0 rounded-full transition-transform duration-700 group-hover:scale-105"
           style={{
-            background: `radial-gradient(ellipse at 32% 28%, rgba(255,255,255,0.9) 0%, ${color} 30%, rgba(0,0,0,0.9) 70%, #050505 100%)`,
-            boxShadow: `inset -${size * 0.15}px -${size * 0.1}px ${size * 0.3}px rgba(0,0,0,0.8), 0 0 ${size * 0.25}px ${size * 0.04}px rgba(255,255,255,0.06)`,
+            background: `radial-gradient(ellipse at 32% 28%, rgba(255,255,255,0.85) 0%, ${color} 35%, rgba(0,0,0,0.85) 70%, #050505 100%)`,
+            boxShadow: `inset -${size * 0.15}px -${size * 0.1}px ${size * 0.3}px rgba(0,0,0,0.8), 0 0 ${size * 0.3}px ${size * 0.06}px ${color.replace(')', ', 0.3)').replace('rgba', 'rgba')}`,
           }}
         />
 
@@ -143,10 +167,10 @@ function Planet({ planet, index, planetRef }) {
       </div>
 
       {/* ── Label ─────────────────────────────────────────────────────── */}
-      <div className="mt-8 text-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
+      <div className="mt-6 text-center transition-all duration-500">
         <p className="text-white text-sm tracking-[0.25em] uppercase font-light">{label}</p>
         <p className="text-white/40 text-xs tracking-[0.2em] uppercase mt-1">{sublabel}</p>
-        <div className="mt-4 h-px w-8 bg-white/20 mx-auto group-hover:w-16 transition-all duration-500" />
+        <div className="mt-3 h-px w-8 bg-white/20 mx-auto group-hover:w-16 transition-all duration-500" />
       </div>
     </div>
   )
@@ -155,10 +179,11 @@ function Planet({ planet, index, planetRef }) {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function CategoryPlanets() {
-  const sectionRef  = useRef(null)
+  const navigate     = useNavigate()
+  const sectionRef   = useRef(null)
   const containerRef = useRef(null)
-  const headingRef  = useRef(null)
-  const planetRefs  = useRef([])
+  const headingRef   = useRef(null)
+  const planetRefs   = useRef([])
 
   // ── Scroll-driven entrance: planets scale + rotate in ──────────────────────
   useEffect(() => {
@@ -299,7 +324,7 @@ export default function CategoryPlanets() {
       {/* ── Planet grid ─────────────────────────────────────────── */}
       <div
         ref={containerRef}
-        className="relative z-10 w-full max-w-6xl grid grid-cols-2 lg:grid-cols-4 gap-16 items-center justify-items-center"
+        className="relative z-10 w-full max-w-6xl grid grid-cols-2 lg:grid-cols-3 gap-16 items-center justify-items-center"
         style={{ perspective: '1200px' }}
       >
         {PLANETS.map((planet, i) => (
@@ -308,6 +333,7 @@ export default function CategoryPlanets() {
             planet={planet}
             index={i}
             planetRef={(el) => (planetRefs.current[i] = el)}
+            onClick={() => navigate(`/shop?category=${encodeURIComponent(planet.label)}`)}
           />
         ))}
       </div>
