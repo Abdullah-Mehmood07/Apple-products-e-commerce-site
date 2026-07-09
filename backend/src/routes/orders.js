@@ -8,10 +8,12 @@ function generateReference() {
 }
 
 export default async function routes(fastify) {
-  // GET / — all orders belonging to the current user
+  // GET / — admin sees all orders, customer sees their own
   fastify.get('/', { preHandler: [fastify.authenticate] }, async (request, reply) => {
-    const orders = await Order.find({ user: request.user.id })
+    const filter = request.user.role === 'admin' ? {} : { user: request.user.id };
+    const orders = await Order.find(filter)
       .populate('items.product')
+      .populate('user', 'name email')
       .sort({ createdAt: -1 });
     return reply.send({ orders });
   });

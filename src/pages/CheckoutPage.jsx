@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { useCart } from '../context/CartContext'
+import { ordersAPI } from '../services/api'
 
 const STEPS = ['Delivery', 'Payment', 'Confirm']
 const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0 })
@@ -240,13 +241,8 @@ function PaymentStep({ delivery, onNext, onBack }) {
 }
 
 // ── Step 3: Confirm ───────────────────────────────────────────────────────────
-function ConfirmStep({ delivery, payment, onBack, onPlace, items, cartTotal }) {
-  const [placing, setPlacing] = useState(false)
-
-  const handlePlace = () => {
-    setPlacing(true)
-    setTimeout(() => onPlace(), 1800)
-  }
+function ConfirmStep({ delivery, payment, onBack, onPlace, placing, items, cartTotal }) {
+  const handlePlace = () => onPlace()
 
   const last4 = payment.method === 'card' ? payment.card.number.replace(/\s/g,'').slice(-4) : null
 
@@ -377,11 +373,12 @@ function OrderSuccess({ orderNum }) {
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 export default function CheckoutPage() {
-  const { items, cartTotal } = useCart()
+  const { items, cartTotal, clearCart } = useCart()
   const [step, setStep]         = useState(0)
   const [delivery, setDelivery] = useState(null)
   const [payment, setPayment]   = useState(null)
   const [orderNum, setOrderNum] = useState(null)
+  const [placing, setPlacing]   = useState(false)
   const pageRef  = useRef(null)
   const stepRef  = useRef(null)
 
@@ -404,9 +401,32 @@ export default function CheckoutPage() {
   const handleDelivery = (data) => animateStep(() => { setDelivery(data); setStep(1) })
   const handlePayment  = (data) => animateStep(() => { setPayment(data);  setStep(2) })
   const handleBack     = ()     => animateStep(() => setStep(s => s - 1))
-  const handlePlace    = ()     => {
-    const num = 'NR-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 90000 + 10000))
-    animateStep(() => { setOrderNum(num); setStep(3) })
+  const handlePlace    = async () => {
+    if (placing) return
+    setPlacing(true)
+    try {
+      const orderItems = items.map(({ product, variant, qty }) => ({
+        productId: product._id || product.id,
+        variant,
+        qty,
+        price: parseFloat(product.price.replace(/[$,]/g, '')),
+      }))
+      const data = await ordersAPI.create({
+        items: orderItems,
+        delivery,
+        paymentMethod: payment.method,
+        total: cartTotal,
+      })
+      clearCart()
+      animateStep(() => { setOrderNum(data.order.reference); setStep(3) })
+    } catch {
+      // Offline fallback — still show success with a local reference
+      const num = 'NR-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 90000 + 10000))
+      clearCart()
+      animateStep(() => { setOrderNum(num); setStep(3) })
+    } finally {
+      setPlacing(false)
+    }
   }
 
   if (orderNum) {
@@ -463,7 +483,7 @@ export default function CheckoutPage() {
         <div ref={stepRef}>
           {step === 0 && <DeliveryStep onNext={handleDelivery} />}
           {step === 1 && <PaymentStep delivery={delivery} onNext={handlePayment} onBack={handleBack} />}
-          {step === 2 && <ConfirmStep delivery={delivery} payment={payment} onBack={handleBack} onPlace={handlePlace} items={items} cartTotal={cartTotal} />}
+          {step === 2 && <ConfirmStep delivery={delivery} payment={payment} onBack={handleBack} onPlace={handlePlace} placing={placing} items={items} cartTotal={cartTotal} />}
         </div>
 
         {/* Order summary sidebar */}

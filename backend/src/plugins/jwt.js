@@ -13,4 +13,15 @@ export default fp(async function (fastify) {
       reply.send(err)
     }
   })
+
+  fastify.decorate('adminOnly', async function (request, reply) {
+    try {
+      await request.jwtVerify()
+      if (request.user.role !== 'admin') {
+        return reply.code(403).send({ error: 'Admin access required.' })
+      }
+    } catch (err) {
+      reply.send(err)
+    }
+  })
 })

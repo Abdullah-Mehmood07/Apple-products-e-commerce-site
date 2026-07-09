@@ -1,17 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
+import { ordersAPI } from '../services/api'
 
 export default function OrderHistoryPage() {
   const [activeTab, setActiveTab] = useState('All')
   const [expandedId, setExpandedId] = useState(null)
+  const [orders, setOrders] = useState([])
+  const [loading, setLoading] = useState(true)
   const ordersContainerRef = useRef(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    ordersAPI.getAll()
+      .then(data => {
+        const mapped = (data.orders || []).map(o => ({
+          id: o.reference,
+          date: new Date(o.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          products: o.items.map(i => `${i.product?.name || 'Product'}${i.variant ? ` — ${i.variant}` : ''}`),
+          total: '$' + Number(o.total).toLocaleString('en-US'),
+          status: o.status === 'pending' ? 'In Transit' : o.status === 'delivered' ? 'Delivered' : o.status === 'cancelled' ? 'Cancelled' : 'In Transit',
+          tracking: o.tracking || '—',
+          address: o.delivery ? `${o.delivery.address}, ${o.delivery.city} ${o.delivery.zip}` : '—',
+        }))
+        setOrders(mapped)
+      })
+      .catch(() => setOrders([]))
+      .finally(() => setLoading(false))
   }, [])
-
-  const orders = []
 
   const tabs = ['All', 'In Transit', 'Delivered', 'Cancelled']
 
@@ -131,7 +147,12 @@ export default function OrderHistoryPage() {
 
       {/* Orders List */}
       <div className="px-8 md:px-16" ref={ordersContainerRef}>
-        {filteredOrders.length === 0 && (
+        {loading && (
+          <div className="py-16 text-[11px] tracking-[0.4em] uppercase" style={{ color: 'rgba(255,255,255,0.20)' }}>
+            Loading...
+          </div>
+        )}
+        {!loading && filteredOrders.length === 0 && (
           <div
             className="py-16 text-[11px] tracking-[0.4em] uppercase"
             style={{ color: 'rgba(255,255,255,0.20)' }}

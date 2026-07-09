@@ -69,14 +69,40 @@ export default async function routes(fastify) {
     return reply.send({ product });
   });
 
-  // POST /products  — create (seed helper); requires authentication
+  // POST /products  — admin only
   fastify.post(
     '/',
-    { preHandler: [fastify.authenticate], schema: createProductSchema },
+    { preHandler: [fastify.adminOnly], schema: createProductSchema },
     async (request, reply) => {
       const product = new Product(request.body);
       await product.save();
       return reply.code(201).send({ product });
+    }
+  );
+
+  // PUT /products/:id  — admin only
+  fastify.put(
+    '/:id',
+    { preHandler: [fastify.adminOnly] },
+    async (request, reply) => {
+      const product = await Product.findOneAndUpdate(
+        { id: request.params.id },
+        request.body,
+        { new: true, runValidators: true }
+      ).lean();
+      if (!product) return reply.code(404).send({ error: 'Product not found.' });
+      return reply.send({ product });
+    }
+  );
+
+  // DELETE /products/:id  — admin only
+  fastify.delete(
+    '/:id',
+    { preHandler: [fastify.adminOnly] },
+    async (request, reply) => {
+      const product = await Product.findOneAndDelete({ id: request.params.id });
+      if (!product) return reply.code(404).send({ error: 'Product not found.' });
+      return reply.send({ message: 'Product deleted.' });
     }
   );
 }
