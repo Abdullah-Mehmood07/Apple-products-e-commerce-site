@@ -54,7 +54,7 @@ export const PRODUCTS = [
     name: 'MacBook Pro 16"',
     tagline: 'M4 Max. Supercharged for pros.',
     category: 'Laptops',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_colors_silver__doa20s4tupaq_large.jpg',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/display/display_hero__c32k5z50p94e_large.jpg',
     videoSrc: null,
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
