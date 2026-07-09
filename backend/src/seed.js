@@ -18,7 +18,7 @@ const products = [
     badge: 'EPIC',
     badgeColor: '#A855F7',
     accentHue: '168,85,247',
-    imageSrc: '',
+    imageSrc: 'https://www.apple.com/v/airpods-max/k/images/meta/airpods-max_overview__c2mz40a3bugm_og.png',
     videoSrc: '',
     stock: 80,
     specs: [
@@ -44,7 +44,7 @@ const products = [
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
     accentHue: '255,215,0',
-    imageSrc: '',
+    imageSrc: 'https://www.apple.com/v/iphone/home/cj/images/meta/iphone__bh930eyjnj0i_og.png',
     videoSrc: '',
     stock: 200,
     specs: [
@@ -70,7 +70,7 @@ const products = [
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
     accentHue: '255,215,0',
-    imageSrc: '',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/meta/macbook-pro__difvbgz1plsi_og.png',
     videoSrc: '',
     stock: 50,
     specs: [
@@ -96,7 +96,7 @@ const products = [
     badge: 'RARE',
     badgeColor: '#3B82F6',
     accentHue: '59,130,246',
-    imageSrc: '',
+    imageSrc: 'https://www.apple.com/v/apple-vision-pro/k/images/meta/apple-vision-pro-us__f28gp8ey4vam_og.png',
     videoSrc: '',
     stock: 30,
     specs: [
@@ -122,7 +122,7 @@ const products = [
     badge: 'EPIC',
     badgeColor: '#10B981',
     accentHue: '16,185,129',
-    imageSrc: '',
+    imageSrc: 'https://www.apple.com/v/ipad-pro/aw/images/meta/ipad-pro_overview__bu4cql27diaa_og.png',
     videoSrc: '',
     stock: 100,
     specs: [
@@ -148,7 +148,7 @@ const products = [
     badge: 'RARE',
     badgeColor: '#F97316',
     accentHue: '249,115,22',
-    imageSrc: '',
+    imageSrc: 'https://www.apple.com/v/studio-display-xdr/b/images/meta/studio_display_xdr__dvvwjvcv36uu_og.png',
     videoSrc: '',
     stock: 25,
     specs: [
