@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { PRODUCTS, CATEGORIES } from '../data/products'
+import ProductImage from '../components/ProductImage'
 
 function ProductCard({ product, index }) {
   const cardRef = useRef(null)
@@ -21,52 +22,7 @@ function ProductCard({ product, index }) {
       style={{ opacity: 0 }}
     >
       {/* Image zone */}
-      <div
-        className="relative overflow-hidden flex items-center justify-center"
-        style={{
-          background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(${product.accentHue},0.06) 0%, rgba(5,5,5,1) 100%)`,
-          aspectRatio: '4/5',
-          border: '1px solid rgba(255,255,255,0.06)',
-        }}
-      >
-        {/* CSS placeholder */}
-        <div className="relative flex items-center justify-center w-32 h-40">
-          <svg className="absolute ring-spin" width="140" height="140" viewBox="0 0 200 200">
-            <polygon points="100,4 190,52 190,148 100,196 10,148 10,52"
-              fill="none" stroke={`rgba(${product.accentHue},0.15)`}
-              strokeWidth="1" strokeDasharray="6 4" />
-          </svg>
-          <div
-            className="relative flex items-center justify-center w-20 h-28"
-            style={{
-              background: `linear-gradient(160deg, rgba(${product.accentHue},0.1) 0%, rgba(0,0,0,0.5) 100%)`,
-              border: `1px solid rgba(${product.accentHue},0.2)`,
-            }}
-          >
-            <span className="text-3xl font-thin" style={{ color: `rgba(${product.accentHue},0.3)` }}>
-              {product.id.slice(0,2).toUpperCase()}
-            </span>
-          </div>
-        </div>
-        {/* Real image */}
-        <img src={product.imageSrc} alt={product.name}
-          className="absolute inset-0 w-full h-full object-contain p-8"
-          style={{ opacity: 0, transition: 'opacity 0.8s' }}
-          onLoad={e => { e.currentTarget.style.opacity = 1 }}
-          onError={e => { e.currentTarget.style.display = 'none' }}
-        />
-
-        {/* Badge */}
-        <div
-          className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 text-[9px] tracking-[0.25em] uppercase font-mono"
-          style={{ color: product.badgeColor, border: `1px solid ${product.badgeColor}33`, background: `${product.badgeColor}11` }}
-        >
-          <svg width="6" height="6" viewBox="0 0 10 10">
-            <polygon points="5,0 6.2,3.8 10,3.8 7,6.1 8.1,10 5,7.6 1.9,10 3,6.1 0,3.8 3.8,3.8" fill={product.badgeColor} />
-          </svg>
-          {product.badge}
-        </div>
-
+      <ProductImage product={product} className="aspect-[4/5]">
         {/* Hover CTA */}
         <div
           className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -79,7 +35,7 @@ function ProductCard({ product, index }) {
             View Details
           </span>
         </div>
-      </div>
+      </ProductImage>
 
       {/* Info */}
       <div className="mt-4 flex items-start justify-between gap-2">

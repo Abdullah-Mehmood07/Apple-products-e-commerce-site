@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import gsap from 'gsap'
+import { inputCls } from '../lib/styles'
 
 const ENQUIRY_TYPES = [
   'Product Enquiry',
@@ -47,25 +48,18 @@ export default function ContactPage() {
     }
   }
 
-  const inputCls = "w-full bg-transparent px-4 py-3 text-white/80 text-sm tracking-wide placeholder:text-white/20 outline-none border border-white/10 focus:border-white/30 transition-colors duration-200"
-
   return (
     <div className="min-h-screen bg-[#050505] pt-20">
 
       {/* Header */}
-      <div
-        ref={heroRef}
-        className="px-8 md:px-16 pt-16 pb-12 border-b border-white/[0.06]"
-        style={{ opacity: 0 }}
-      >
-        <p className="text-white/20 text-[10px] tracking-[0.6em] uppercase mb-3">System // Contact</p>
-        <h1 className="text-white font-thin text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-[0.1em] uppercase">
-          Get in Touch
-        </h1>
-        <p className="mt-5 text-white/30 text-sm leading-relaxed max-w-md">
-          We respond to every message. Response time is typically 24–48 hours.
-          For urgent matters, use the private preview line.
-        </p>
+      <div ref={heroRef} style={{ opacity: 0 }}>
+        <div className="px-8 md:px-16 pt-16 pb-12 border-b border-white/[0.06]">
+          <p className="text-white/20 text-[10px] tracking-[0.6em] uppercase mb-3">System // Contact</p>
+          <h1 className="text-white font-thin text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-[0.1em] uppercase">Get in Touch</h1>
+          <p className="mt-5 text-white/30 text-sm leading-relaxed max-w-md">
+            We respond to every message. Response time is typically 24–48 hours.
+          </p>
+        </div>
       </div>
 
       <div className="px-8 md:px-16 py-12 grid md:grid-cols-[1fr_480px] gap-12 lg:gap-20">

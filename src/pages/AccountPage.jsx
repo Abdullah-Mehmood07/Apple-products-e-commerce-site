@@ -4,6 +4,9 @@ import gsap from 'gsap'
 import { useAuth } from '../context/AuthContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useCart } from '../context/CartContext'
+import PageHeader from '../components/ui/PageHeader'
+import SectionLabel from '../components/ui/SectionLabel'
+import StatTile from '../components/ui/StatTile'
 
 export default function AccountPage() {
   const { user, logout } = useAuth()
@@ -14,261 +17,105 @@ export default function AccountPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-
     if (!containerRef.current) return
-
-    const animTargets = containerRef.current.querySelectorAll(
-      '[data-anim]'
-    )
-
     gsap.fromTo(
-      animTargets,
+      containerRef.current.querySelectorAll('[data-anim]'),
       { y: 20, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        ease: 'power2.out',
-        stagger: 0.08,
-      }
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.08 }
     )
   }, [])
 
-  return (
-    <div
-      ref={containerRef}
-      className="min-h-screen bg-[#050505] text-white"
-    >
-      {/* ── Page Header ── */}
-      <div
-        data-anim
-        className="px-8 md:px-16 pt-16 pb-12 border-b border-white/[0.06]"
-      >
-        <p className="text-white/20 text-[10px] tracking-[0.6em] uppercase mb-3">
-          System // Profile
-        </p>
-        <h1 className="text-white font-thin text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-[0.1em] uppercase">
-          Account
-        </h1>
-      </div>
+  const tiles = [
+    { label: 'Orders',    value: '—',                                          subLabel: 'View History',          to: '/account/orders'    },
+    { label: 'Wishlist',  value: String(wishlistItems.length).padStart(2,'0'), subLabel: 'Saved Objects',         to: '/wishlist'          },
+    { label: 'Addresses', value: '—',                                          subLabel: 'Saved Locations',       to: '/account/addresses' },
+    { label: 'Settings',  value: '—',                                          subLabel: 'Preferences & Security',to: '/account/settings'  },
+  ]
 
-      {/* ── User Greeting Row ── */}
-      <div
-        data-anim
-        className="px-8 md:px-16 py-10 border-b border-white/[0.06] flex justify-between items-center"
-      >
+  return (
+    <div ref={containerRef} className="min-h-screen bg-[#050505] text-white">
+
+      <PageHeader eyebrow="System // Profile" title="Account" />
+
+      {/* User greeting */}
+      <div data-anim className="px-8 md:px-16 py-10 border-b border-white/[0.06] flex justify-between items-center">
         <div>
-          <p className="text-white/20 text-[10px] tracking-[0.4em] uppercase">
-            Welcome back
-          </p>
-          <p className="text-white font-thin text-2xl tracking-[0.15em] mt-1">
-            {user?.name || 'Guest'}
-          </p>
+          <p className="text-white/20 text-[10px] tracking-[0.4em] uppercase">Welcome back</p>
+          <p className="text-white font-thin text-2xl tracking-[0.15em] mt-1">{user?.name || 'Guest'}</p>
         </div>
         <p className="text-white/20 text-[10px] tracking-[0.3em] uppercase">
           Member since {user?.createdAt ? new Date(user.createdAt).getFullYear() : new Date().getFullYear()}
         </p>
       </div>
 
-      {/* ── Dashboard Tiles 2×2 Grid ── */}
+      {/* Dashboard tiles */}
       <div className="px-8 md:px-16 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/[0.06]">
-
-          {/* Tile: Orders */}
-          <Link
-            to="/account/orders"
-            data-anim
-            className="bg-[#050505] p-8 group block min-h-[160px] flex flex-col justify-between"
-          >
-            <div>
-              <p className="text-white/30 text-[10px] tracking-[0.3em] uppercase">
-                Orders
-              </p>
-              <p className="text-white font-thin text-xl tracking-[0.1em] mt-2">
-                —
-              </p>
-            </div>
-            <div className="flex items-center justify-between">
-              <p className="text-white/30 text-xs tracking-[0.2em]">
-                View History
-              </p>
-              <span className="text-white/30 group-hover:text-white/70 transition-all duration-300 group-hover:translate-x-1 inline-block">
-                →
-              </span>
-            </div>
-          </Link>
-
-          {/* Tile: Wishlist */}
-          <Link
-            to="/wishlist"
-            data-anim
-            className="bg-[#050505] p-8 group block min-h-[160px] flex flex-col justify-between"
-          >
-            <div>
-              <p className="text-white/30 text-[10px] tracking-[0.3em] uppercase">
-                Wishlist
-              </p>
-              <p className="text-white font-thin text-xl tracking-[0.1em] mt-2">
-                {String(wishlistItems.length).padStart(2, '0')}
-              </p>
-            </div>
-            <div className="flex items-center justify-between">
-              <p className="text-white/30 text-xs tracking-[0.2em]">
-                Saved Objects
-              </p>
-              <span className="text-white/30 group-hover:text-white/70 transition-all duration-300 group-hover:translate-x-1 inline-block">
-                →
-              </span>
-            </div>
-          </Link>
-
-          {/* Tile: Addresses */}
-          <Link
-            to="/account/addresses"
-            data-anim
-            className="bg-[#050505] p-8 group block min-h-[160px] flex flex-col justify-between"
-          >
-            <div>
-              <p className="text-white/30 text-[10px] tracking-[0.3em] uppercase">
-                Addresses
-              </p>
-              <p className="text-white font-thin text-xl tracking-[0.1em] mt-2">
-                —
-              </p>
-            </div>
-            <div className="flex items-center justify-between">
-              <p className="text-white/30 text-xs tracking-[0.2em]">
-                Saved Locations
-              </p>
-              <span className="text-white/30 group-hover:text-white/70 transition-all duration-300 group-hover:translate-x-1 inline-block">
-                →
-              </span>
-            </div>
-          </Link>
-
-          {/* Tile: Settings */}
-          <Link
-            to="/account/settings"
-            data-anim
-            className="bg-[#050505] p-8 group block min-h-[160px] flex flex-col justify-between"
-          >
-            <div>
-              <p className="text-white/30 text-[10px] tracking-[0.3em] uppercase">
-                Settings
-              </p>
-              <p className="text-white font-thin text-xl tracking-[0.1em] mt-2">
-                —
-              </p>
-            </div>
-            <div className="flex items-center justify-between">
-              <p className="text-white/30 text-xs tracking-[0.2em]">
-                Preferences &amp; Security
-              </p>
-              <span className="text-white/30 group-hover:text-white/70 transition-all duration-300 group-hover:translate-x-1 inline-block">
-                →
-              </span>
-            </div>
-          </Link>
-
+          {tiles.map(t => (
+            <StatTile key={t.label} data-anim {...t} />
+          ))}
         </div>
       </div>
 
-      {/* ── Cart Summary Strip ── */}
+      {/* Cart summary */}
       <div className="px-8 md:px-16 py-12 border-t border-white/[0.06]">
         <div className="flex items-center justify-between mb-6">
-          <p data-anim className="text-white/20 text-[10px] tracking-[0.5em] uppercase">
-            Cart
-          </p>
-          <Link to="/cart" data-anim className="text-white/20 text-[10px] tracking-[0.3em] uppercase hover:text-white/50 transition-colors">
-            View Cart →
-          </Link>
+          <SectionLabel data-anim className="mb-0">Cart</SectionLabel>
+          {cartItems.length > 0 && (
+            <Link to="/cart" className="text-white/25 text-[10px] tracking-[0.3em] uppercase hover:text-white/50 transition-colors">
+              View Cart →
+            </Link>
+          )}
         </div>
 
         {cartItems.length === 0 ? (
-          <p data-anim className="text-white/20 text-xs tracking-[0.2em] py-4">
-            No items in cart
-          </p>
+          <p data-anim className="text-white/20 text-sm">Your cart is empty.</p>
         ) : (
-          cartItems.map(({ product, variant, qty }, i) => (
-            <div
-              key={i}
-              data-anim
-              className="border-b border-white/[0.06] py-5 flex items-center gap-8"
-            >
-              <span className="text-white/60 font-light flex-1 text-sm tracking-[0.03em]">
-                {product.name}{variant ? ` — ${variant}` : ''}
-              </span>
-              <span className="text-white/30 text-xs shrink-0">Qty {qty}</span>
-              <span className="text-white/50 text-xs font-mono shrink-0">{product.price}</span>
-            </div>
-          ))
+          <div data-anim className="flex flex-col divide-y divide-white/[0.06]">
+            {cartItems.map((item, i) => (
+              <div key={i} className="py-4 flex items-center justify-between">
+                <div>
+                  <p className="text-white/70 text-sm tracking-wide">{item.product.name}</p>
+                  {item.variant && <p className="text-white/30 text-xs mt-0.5">{item.variant}</p>}
+                </div>
+                <div className="flex items-center gap-6">
+                  <span className="text-white/30 text-xs">×{item.qty}</span>
+                  <span className="text-white/60 text-sm">{item.product.price}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         )}
       </div>
 
-      {/* ── Account Details ── */}
-      <div
-        className="px-8 md:px-16 py-12 border-t border-white/[0.06]"
-      >
-        <p
-          data-anim
-          className="text-white/20 text-[10px] tracking-[0.5em] uppercase mb-2"
-        >
-          Account Details
-        </p>
-
-        {/* Row: Full Name */}
-        <div
-          data-anim
-          className="flex items-center border-b border-white/[0.04] py-4"
-        >
-          <span className="text-white/20 text-[10px] tracking-[0.4em] uppercase w-40 shrink-0">
-            Full Name
-          </span>
-          <span className="text-white/50 text-sm font-light tracking-[0.05em]">
-            {user?.name || '—'}
-          </span>
-        </div>
-
-        {/* Row: Email */}
-        <div
-          data-anim
-          className="flex items-center border-b border-white/[0.04] py-4"
-        >
-          <span className="text-white/20 text-[10px] tracking-[0.4em] uppercase w-40 shrink-0">
-            Email
-          </span>
-          <span className="text-white/50 text-sm font-light tracking-[0.05em]">
-            {user?.email || '—'}
-          </span>
-        </div>
-
-        {/* Row: Member Since */}
-        <div
-          data-anim
-          className="flex items-center border-b border-white/[0.04] py-4"
-        >
-          <span className="text-white/20 text-[10px] tracking-[0.4em] uppercase w-40 shrink-0">
-            Member Since
-          </span>
-          <span className="text-white/50 text-sm font-light tracking-[0.05em]">
-            {user?.createdAt ? new Date(user.createdAt).getFullYear() : '—'}
-          </span>
+      {/* Account details */}
+      <div className="px-8 md:px-16 py-12 border-t border-white/[0.06]">
+        <SectionLabel data-anim>Account Details</SectionLabel>
+        <div data-anim className="grid sm:grid-cols-2 gap-6 max-w-lg">
+          {[
+            { label: 'Name',         value: user?.name  || '—' },
+            { label: 'Email',        value: user?.email || '—' },
+            { label: 'Member Since', value: user?.createdAt ? new Date(user.createdAt).getFullYear() : '—' },
+            { label: 'Account Type', value: user?.role === 'admin' ? 'Administrator' : 'Member' },
+          ].map(d => (
+            <div key={d.label}>
+              <p className="text-white/25 text-[9px] tracking-[0.4em] uppercase mb-1">{d.label}</p>
+              <p className="text-white/60 text-sm">{d.value}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* ── Sign Out Row ── */}
-      <div
-        data-anim
-        className="px-8 md:px-16 py-10 flex justify-end"
-      >
+      {/* Sign out */}
+      <div className="px-8 md:px-16 py-8 border-t border-white/[0.06]">
         <button
-          type="button"
-          onClick={() => { logout(); navigate('/login') }}
-          className="text-white/20 text-[10px] tracking-[0.4em] uppercase hover:text-white/60 transition-colors duration-300 cursor-pointer"
+          onClick={() => { logout(); navigate('/') }}
+          className="text-white/25 text-xs tracking-[0.3em] uppercase hover:text-white/50 transition-colors"
         >
           Sign Out
         </button>
       </div>
+
     </div>
   )
 }

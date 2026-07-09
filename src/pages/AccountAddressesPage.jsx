@@ -1,35 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import PageHeader from '../components/ui/PageHeader'
+import EmptyState from '../components/ui/EmptyState'
 
 export default function AccountAddressesPage() {
-  const { user } = useAuth()
-  const [addresses, setAddresses] = useState([])
+  const [addresses] = useState([])
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
 
   return (
     <div className="min-h-screen bg-[#050505] pt-20">
-      <div className="px-8 md:px-16 pt-16 pb-12 border-b border-white/[0.06]">
-        <p className="text-white/20 text-[10px] tracking-[0.6em] uppercase mb-3">Account // Addresses</p>
-        <h1 className="text-white font-thin text-[clamp(2rem,5vw,4rem)] leading-none tracking-[0.1em] uppercase">
-          Saved Addresses
-        </h1>
-      </div>
+      <PageHeader eyebrow="Account // Addresses" title="Saved Addresses" />
 
       <div className="px-8 md:px-16 py-12">
         {addresses.length === 0 ? (
-          <div className="flex flex-col items-start gap-6 max-w-lg">
-            <p className="text-white/30 text-sm leading-relaxed">
-              You haven't saved any addresses yet. Addresses are saved automatically when you place an order.
-            </p>
-            <Link
-              to="/shop"
-              className="px-8 py-3 border border-white/15 hover:border-white/40 text-white/40 hover:text-white/80 text-xs tracking-[0.35em] uppercase transition-all duration-300"
-            >
-              Browse Products
-            </Link>
-          </div>
+          <EmptyState
+            message="You haven't saved any addresses yet. Addresses are saved automatically when you place an order."
+            cta="Browse Products"
+            ctaTo="/shop"
+          />
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {addresses.map((addr, i) => (
