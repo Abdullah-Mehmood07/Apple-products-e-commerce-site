@@ -1,5 +1,6 @@
 import mongoose from 'mongoose'
 import Product from './models/Product.js'
+import User from './models/User.js'
 import * as dotenv from 'dotenv'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
@@ -173,6 +174,17 @@ async function seed() {
   await Product.deleteMany({})
   await Product.insertMany(products)
   console.log(`Seeded ${products.length} products`)
+
+  // Create admin user if not already present
+  const adminEmail = 'admin@noir.studio'
+  const existing = await User.findOne({ email: adminEmail })
+  if (!existing) {
+    const admin = new User({ name: 'Admin', email: adminEmail, password: 'admin123', role: 'admin' })
+    await admin.save()
+    console.log(`Admin user created: ${adminEmail} / admin123`)
+  } else {
+    console.log(`Admin user already exists: ${adminEmail}`)
+  }
 
   await mongoose.disconnect()
   console.log('Done')

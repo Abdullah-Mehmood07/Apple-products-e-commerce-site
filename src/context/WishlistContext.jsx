@@ -4,6 +4,15 @@ const WishlistContext = createContext(null);
 
 const STORAGE_KEY = 'noir-wishlist';
 
+function getToken() {
+  try {
+    const auth = localStorage.getItem('noir-auth');
+    return auth ? JSON.parse(auth).token : null;
+  } catch {
+    return null;
+  }
+}
+
 export function WishlistProvider({ children }) {
   const [items, setItems] = useState(() => {
     try {
@@ -27,10 +36,23 @@ export function WishlistProvider({ children }) {
       if (prev.some(item => item.id === product.id)) return prev;
       return [...prev, product];
     });
+    const token = getToken();
+    if (!token) return;
+    fetch('/api/wishlist/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ productId: product.id }),
+    }).catch(() => {});
   }
 
   function removeFromWishlist(productId) {
     setItems(prev => prev.filter(item => item.id !== productId));
+    const token = getToken();
+    if (!token) return;
+    fetch(`/api/wishlist/${productId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    }).catch(() => {});
   }
 
   function isWishlisted(productId) {
@@ -46,6 +68,6 @@ export function WishlistProvider({ children }) {
 
 export function useWishlist() {
   const ctx = useContext(WishlistContext);
-  if (!ctx) throw new Error('useWishlist must be used inside WishlistProvider');
+  if (!ctx) throw new Error('useWishlist must be inside WishlistProvider');
   return ctx;
 }

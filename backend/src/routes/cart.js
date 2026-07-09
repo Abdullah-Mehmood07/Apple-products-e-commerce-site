@@ -1,4 +1,5 @@
 import Cart from '../models/Cart.js';
+import Product from '../models/Product.js';
 
 export default async function routes(fastify) {
   // GET / — return the current user's cart with products populated
@@ -12,6 +13,11 @@ export default async function routes(fastify) {
     const { productId, variant } = request.body ?? {};
     if (!productId) return reply.status(400).send({ error: 'productId is required' });
 
+    // Accept slug id or MongoDB ObjectId
+    const product = await Product.findOne({ id: productId }) ?? await Product.findById(productId).catch(() => null);
+    if (!product) return reply.status(404).send({ error: 'Product not found' });
+    const resolvedId = product._id;
+
     let cart = await Cart.findOne({ user: request.user.id });
 
     if (!cart) {
@@ -20,14 +26,14 @@ export default async function routes(fastify) {
 
     const existing = cart.items.find(
       (item) =>
-        item.product.toString() === productId &&
+        item.product.toString() === resolvedId.toString() &&
         (item.variant ?? null) === (variant ?? null)
     );
 
     if (existing) {
       existing.qty += 1;
     } else {
-      cart.items.push({ product: productId, variant: variant ?? null, qty: 1 });
+      cart.items.push({ product: resolvedId, variant: variant ?? null, qty: 1 });
     }
 
     await cart.save();

@@ -3,16 +3,17 @@ import gsap from 'gsap'
 
 const ENQUIRY_TYPES = [
   'Product Enquiry',
-  'Private Commission',
   'Press & Media',
   'Wholesale',
   'General',
 ]
 
 export default function ContactPage() {
-  const [type, setType]     = useState(0)
-  const [sent, setSent]     = useState(false)
-  const [form, setForm]     = useState({ name: '', email: '', subject: '', message: '' })
+  const [type, setType]       = useState(0)
+  const [sent, setSent]       = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError]     = useState('')
+  const [form, setForm]       = useState({ name: '', email: '', subject: '', message: '' })
   const formRef  = useRef(null)
   const heroRef  = useRef(null)
 
@@ -24,13 +25,26 @@ export default function ContactPage() {
     )
   }, [])
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // Animate out → show confirmation
-    gsap.to(formRef.current, {
-      opacity: 0, y: -20, duration: 0.4, ease: 'power2.in',
-      onComplete: () => setSent(true),
-    })
+    setSending(true)
+    setError('')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, type: ENQUIRY_TYPES[type] }),
+      })
+      if (!res.ok) throw new Error('Failed to send')
+      gsap.to(formRef.current, {
+        opacity: 0, y: -20, duration: 0.4, ease: 'power2.in',
+        onComplete: () => setSent(true),
+      })
+    } catch {
+      setError('Message could not be sent. Please try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const inputCls = "w-full bg-transparent px-4 py-3 text-white/80 text-sm tracking-wide placeholder:text-white/20 outline-none border border-white/10 focus:border-white/30 transition-colors duration-200"
@@ -81,8 +95,9 @@ export default function ContactPage() {
             <p className="text-white/20 text-[10px] tracking-[0.5em] uppercase mb-6">Locations</p>
             <div className="flex flex-col gap-6">
               {[
-                { city: 'Tokyo', addr: '2-5-1 Marunouchi, Chiyoda-ku', note: 'Appointment only' },
-                { city: 'Berlin', addr: 'Torstraße 12, Mitte 10119', note: 'Atelier visits by arrangement' },
+                { city: 'London', addr: 'Curation HQ — by appointment', note: 'Product selection & sourcing' },
+                { city: 'Dubai', addr: 'Fulfilment Centre', note: 'Regional dispatch hub' },
+                { city: 'Online', addr: 'noir.studio', note: 'Global — always open' },
               ].map(l => (
                 <div key={l.city} className="flex flex-col gap-1">
                   <span className="text-white/60 text-sm tracking-[0.15em] uppercase">{l.city}</span>
@@ -198,12 +213,17 @@ export default function ContactPage() {
                 />
               </div>
 
+              {error && (
+                <p className="text-red-400/70 text-xs tracking-wide">{error}</p>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-4 text-xs tracking-[0.4em] uppercase text-black font-light transition-all duration-300 hover:opacity-90 active:scale-[0.98] mt-2"
+                disabled={sending}
+                className="w-full py-4 text-xs tracking-[0.4em] uppercase text-black font-light transition-all duration-300 hover:opacity-90 active:scale-[0.98] mt-2 disabled:opacity-50"
                 style={{ background: 'rgba(255,255,255,0.92)' }}
               >
-                Send Message
+                {sending ? 'Sending…' : 'Send Message'}
               </button>
 
               <p className="text-white/15 text-[10px] tracking-[0.2em] text-center">

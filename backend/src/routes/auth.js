@@ -82,4 +82,33 @@ export default async function routes(fastify) {
     }
     return reply.send({ user });
   });
+
+  // PATCH /auth/me — update name
+  fastify.patch('/me', { preHandler: [fastify.authenticate] }, async (request, reply) => {
+    const { name } = request.body ?? {};
+    if (!name || !name.trim()) return reply.code(400).send({ error: 'Name is required.' });
+    const user = await User.findByIdAndUpdate(
+      request.user.id,
+      { name: name.trim() },
+      { new: true }
+    ).select('-password');
+    return reply.send({ user });
+  });
+
+  // PATCH /auth/password — change password
+  fastify.patch('/password', { preHandler: [fastify.authenticate] }, async (request, reply) => {
+    const { currentPassword, newPassword } = request.body ?? {};
+    if (!currentPassword || !newPassword) {
+      return reply.code(400).send({ error: 'currentPassword and newPassword are required.' });
+    }
+    if (newPassword.length < 6) {
+      return reply.code(400).send({ error: 'New password must be at least 6 characters.' });
+    }
+    const user = await User.findById(request.user.id);
+    const valid = await user.comparePassword(currentPassword);
+    if (!valid) return reply.code(401).send({ error: 'Current password is incorrect.' });
+    user.password = newPassword;
+    await user.save();
+    return reply.send({ ok: true });
+  });
 }

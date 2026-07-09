@@ -27,10 +27,12 @@ import SustainabilityPage from './pages/SustainabilityPage'
 import PressPage          from './pages/PressPage'
 
 // Client
-import AccountPage        from './pages/AccountPage'
-import OrderHistoryPage   from './pages/OrderHistoryPage'
-import SizingGuidePage    from './pages/SizingGuidePage'
-import GiftCardsPage      from './pages/GiftCardsPage'
+import AccountPage           from './pages/AccountPage'
+import AccountAddressesPage  from './pages/AccountAddressesPage'
+import AccountSettingsPage   from './pages/AccountSettingsPage'
+import OrderHistoryPage      from './pages/OrderHistoryPage'
+import SizingGuidePage       from './pages/SizingGuidePage'
+import GiftCardsPage         from './pages/GiftCardsPage'
 
 // Search
 import SearchPage         from './pages/SearchPage'
@@ -51,6 +53,9 @@ import AuthenticityPage   from './pages/AuthenticityPage'
 import PrivacyPage        from './pages/PrivacyPage'
 import TermsPage          from './pages/TermsPage'
 import CookiesPage        from './pages/CookiesPage'
+
+// 404
+import NotFoundPage       from './pages/NotFoundPage'
 
 function CustomerRoutes() {
   return (
@@ -78,6 +83,8 @@ function CustomerRoutes() {
         {/* Client */}
         <Route path="/account"                 element={<AccountPage />} />
         <Route path="/account/orders"          element={<OrderHistoryPage />} />
+        <Route path="/account/addresses"       element={<AccountAddressesPage />} />
+        <Route path="/account/settings"        element={<AccountSettingsPage />} />
         <Route path="/sizing"                  element={<SizingGuidePage />} />
         <Route path="/gift-cards"              element={<GiftCardsPage />} />
 
@@ -100,6 +107,9 @@ function CustomerRoutes() {
         <Route path="/privacy"                 element={<PrivacyPage />} />
         <Route path="/terms"                   element={<TermsPage />} />
         <Route path="/cookies"                 element={<CookiesPage />} />
+
+        {/* 404 */}
+        <Route path="*"                        element={<NotFoundPage />} />
       </Routes>
     </Layout>
   )

@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import Product from '../models/Product.js';
 
 export default async function routes(fastify) {
   // GET / — return the current user's wishlist with products populated
@@ -12,9 +13,13 @@ export default async function routes(fastify) {
     const { productId } = request.body ?? {};
     if (!productId) return reply.status(400).send({ error: 'productId is required' });
 
+    // Accept slug id or MongoDB ObjectId
+    const product = await Product.findOne({ id: productId }) ?? await Product.findById(productId).catch(() => null);
+    if (!product) return reply.status(404).send({ error: 'Product not found' });
+
     const user = await User.findByIdAndUpdate(
       request.user.id,
-      { $addToSet: { wishlist: productId } },
+      { $addToSet: { wishlist: product._id } },
       { new: true }
     ).populate('wishlist');
 

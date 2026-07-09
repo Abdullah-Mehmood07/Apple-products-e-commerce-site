@@ -4,6 +4,29 @@ const CartContext = createContext(null);
 
 const STORAGE_KEY = 'noir-cart';
 
+function getToken() {
+  try {
+    const auth = localStorage.getItem('noir-auth');
+    return auth ? JSON.parse(auth).token : null;
+  } catch {
+    return null;
+  }
+}
+
+async function apiSync(path, body) {
+  const token = getToken();
+  if (!token) return;
+  try {
+    await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    // backend unavailable — local cart is source of truth
+  }
+}
+
 export function CartProvider({ children }) {
   const [items, setItems] = useState(() => {
     try {
@@ -34,6 +57,7 @@ export function CartProvider({ children }) {
       }
       return [...prev, { product, variant, qty: 1 }];
     });
+    apiSync('/api/cart/add', { productId: product.id, variant: variant ?? null });
   }
 
   function removeFromCart(index) {
@@ -54,6 +78,12 @@ export function CartProvider({ children }) {
 
   function clearCart() {
     setItems([]);
+    const token = getToken();
+    if (!token) return;
+    fetch('/api/cart/clear', {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    }).catch(() => {});
   }
 
   const cartCount = items.reduce((sum, item) => sum + item.qty, 0);
