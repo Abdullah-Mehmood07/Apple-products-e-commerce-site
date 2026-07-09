@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { PRODUCTS } from '../data/products'
+import { useCart } from '../context/CartContext'
+import { useToast } from '../context/ToastContext'
 
 export default function ProductPage() {
   const { id } = useParams()
@@ -9,6 +11,8 @@ export default function ProductPage() {
   const product = PRODUCTS.find(p => p.id === id)
 
   const [selectedVariant, setSelectedVariant] = useState(0)
+  const { addToCart } = useCart()
+  const { showToast } = useToast()
   const heroRef    = useRef(null)
   const contentRef = useRef(null)
   const imageRef   = useRef(null)
@@ -194,6 +198,10 @@ export default function ProductPage() {
           {/* CTAs */}
           <div className="pt-8 flex flex-col gap-3">
             <button
+              onClick={() => {
+                addToCart(product, product.variants[selectedVariant])
+                showToast(`${product.name} added to cart`, 'success')
+              }}
               className="w-full py-4 text-xs tracking-[0.4em] uppercase text-black font-light transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
               style={{ background: `rgb(${product.accentHue})` }}
             >

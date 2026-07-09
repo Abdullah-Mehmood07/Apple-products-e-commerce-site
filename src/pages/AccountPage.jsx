@@ -1,8 +1,13 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
+import { useAuth } from '../context/AuthContext'
+import { useWishlist } from '../context/WishlistContext'
 
 export default function AccountPage() {
+  const { user, logout } = useAuth()
+  const { items: wishlistItems } = useWishlist()
+  const navigate = useNavigate()
   const containerRef = useRef(null)
 
   useEffect(() => {
@@ -55,7 +60,7 @@ export default function AccountPage() {
             Welcome back
           </p>
           <p className="text-white font-thin text-2xl tracking-[0.15em] mt-1">
-            A. Mehmood
+            {user?.name || 'Guest'}
           </p>
         </div>
         <p className="text-white/20 text-[10px] tracking-[0.3em] uppercase">
@@ -102,7 +107,7 @@ export default function AccountPage() {
                 Wishlist
               </p>
               <p className="text-white font-thin text-xl tracking-[0.1em] mt-2">
-                07
+                {String(wishlistItems.length).padStart(2, '0')}
               </p>
             </div>
             <div className="flex items-center justify-between">
@@ -236,7 +241,7 @@ export default function AccountPage() {
             Full Name
           </span>
           <span className="text-white/50 text-sm font-light tracking-[0.05em]">
-            A. Mehmood
+            {user?.name || '—'}
           </span>
         </div>
 
@@ -249,7 +254,7 @@ export default function AccountPage() {
             Email
           </span>
           <span className="text-white/50 text-sm font-light tracking-[0.05em]">
-            abdullah.mehmood@canvasdigital.org
+            {user?.email || '—'}
           </span>
         </div>
 
@@ -274,6 +279,7 @@ export default function AccountPage() {
       >
         <button
           type="button"
+          onClick={() => { logout(); navigate('/login') }}
           className="text-white/20 text-[10px] tracking-[0.4em] uppercase hover:text-white/60 transition-colors duration-300 cursor-pointer"
         >
           Sign Out
