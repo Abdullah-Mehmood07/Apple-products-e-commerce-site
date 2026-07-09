@@ -11,53 +11,7 @@ export default function OrderHistoryPage() {
     window.scrollTo(0, 0)
   }, [])
 
-  const orders = [
-    {
-      id: 'NR-2025-0041',
-      date: '14 Jun 2025',
-      products: ['iPhone 16 Pro Max — Black Titanium 256GB'],
-      total: '$1,199',
-      status: 'In Transit',
-      tracking: 'DHL-993847261',
-      address: '14 Belgrave Square, London SW1X 8PS',
-    },
-    {
-      id: 'NR-2025-0038',
-      date: '02 May 2025',
-      products: ['MacBook Pro 16" M4 Max — Space Black 1TB', 'Apple Vision Pro'],
-      total: '$6,998',
-      status: 'Delivered',
-      tracking: 'UPS-771234098',
-      address: '14 Belgrave Square, London SW1X 8PS',
-    },
-    {
-      id: 'NR-2025-0031',
-      date: '18 Mar 2025',
-      products: ['AirPods Max — Midnight'],
-      total: '$549',
-      status: 'Delivered',
-      tracking: 'FEDEX-445892310',
-      address: '14 Belgrave Square, London SW1X 8PS',
-    },
-    {
-      id: 'NR-2024-0124',
-      date: '05 Dec 2024',
-      products: ['iPad Pro 13" M4 — Space Black 256GB'],
-      total: '$1,299',
-      status: 'Delivered',
-      tracking: 'DHL-882734019',
-      address: '14 Belgrave Square, London SW1X 8PS',
-    },
-    {
-      id: 'NR-2024-0089',
-      date: '22 Aug 2024',
-      products: ['Pro Display XDR — Nano-texture Glass'],
-      total: '$4,999',
-      status: 'Cancelled',
-      tracking: '—',
-      address: '—',
-    },
-  ]
+  const orders = []
 
   const tabs = ['All', 'In Transit', 'Delivered', 'Cancelled']
 

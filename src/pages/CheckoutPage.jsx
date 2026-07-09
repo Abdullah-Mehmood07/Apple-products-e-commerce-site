@@ -29,11 +29,11 @@ function DeliveryStep({ onNext }) {
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
             <label className="text-white/20 text-[9px] tracking-[0.3em] uppercase">First Name</label>
-            <input className={inputCls} placeholder="Abdullah" value={form.firstName} onChange={f('firstName')} required />
+            <input className={inputCls} placeholder="John" value={form.firstName} onChange={f('firstName')} required />
           </div>
           <div className="flex flex-col gap-1.5">
             <label className="text-white/20 text-[9px] tracking-[0.3em] uppercase">Last Name</label>
-            <input className={inputCls} placeholder="Mehmood" value={form.lastName} onChange={f('lastName')} required />
+            <input className={inputCls} placeholder="Doe" value={form.lastName} onChange={f('lastName')} required />
           </div>
           <div className="flex flex-col gap-1.5 col-span-2">
             <label className="text-white/20 text-[9px] tracking-[0.3em] uppercase">Email</label>
@@ -180,7 +180,7 @@ function PaymentStep({ delivery, onNext, onBack }) {
           </div>
           <div className="flex flex-col gap-1.5">
             <label className="text-white/20 text-[9px] tracking-[0.3em] uppercase">Name on Card</label>
-            <input className={inputCls} placeholder="Abdullah Mehmood" value={card.name} onChange={c('name')} required />
+            <input className={inputCls} placeholder="John Doe" value={card.name} onChange={c('name')} required />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">

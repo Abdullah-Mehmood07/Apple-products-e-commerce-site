@@ -3,10 +3,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { useAuth } from '../context/AuthContext'
 import { useWishlist } from '../context/WishlistContext'
+import { useCart } from '../context/CartContext'
 
 export default function AccountPage() {
   const { user, logout } = useAuth()
   const { items: wishlistItems } = useWishlist()
+  const { items: cartItems } = useCart()
   const navigate = useNavigate()
   const containerRef = useRef(null)
 
@@ -64,7 +66,7 @@ export default function AccountPage() {
           </p>
         </div>
         <p className="text-white/20 text-[10px] tracking-[0.3em] uppercase">
-          Member since 2024
+          Member since {user?.createdAt ? new Date(user.createdAt).getFullYear() : new Date().getFullYear()}
         </p>
       </div>
 
@@ -83,12 +85,12 @@ export default function AccountPage() {
                 Orders
               </p>
               <p className="text-white font-thin text-xl tracking-[0.1em] mt-2">
-                03
+                —
               </p>
             </div>
             <div className="flex items-center justify-between">
               <p className="text-white/30 text-xs tracking-[0.2em]">
-                Active Shipments
+                View History
               </p>
               <span className="text-white/30 group-hover:text-white/70 transition-all duration-300 group-hover:translate-x-1 inline-block">
                 →
@@ -131,7 +133,7 @@ export default function AccountPage() {
                 Addresses
               </p>
               <p className="text-white font-thin text-xl tracking-[0.1em] mt-2">
-                02
+                —
               </p>
             </div>
             <div className="flex items-center justify-between">
@@ -171,54 +173,36 @@ export default function AccountPage() {
         </div>
       </div>
 
-      {/* ── Recent Orders Strip ── */}
-      <div
-        className="px-8 md:px-16 py-12 border-t border-white/[0.06]"
-      >
-        <p
-          data-anim
-          className="text-white/20 text-[10px] tracking-[0.5em] uppercase mb-6"
-        >
-          Recent Orders
-        </p>
-
-        {/* Order Row 1 */}
-        <div
-          data-anim
-          className="border-b border-white/[0.06] py-5 flex items-center gap-8"
-        >
-          <span className="text-white/30 text-xs tracking-[0.2em] w-32 shrink-0 font-variant-numeric tabular-nums">
-            NR-2025-0041
-          </span>
-          <span className="text-white/60 font-light flex-1 text-sm tracking-[0.03em]">
-            iPhone 16 Pro Max — Black Titanium 256GB
-          </span>
-          <span className="text-[#C9A84C] border border-[#C9A84C]/30 px-3 py-0.5 text-[9px] tracking-[0.3em] uppercase shrink-0">
-            In Transit
-          </span>
-          <span className="text-white/20 text-xs text-right shrink-0 tabular-nums">
-            14 Jun 2025
-          </span>
+      {/* ── Cart Summary Strip ── */}
+      <div className="px-8 md:px-16 py-12 border-t border-white/[0.06]">
+        <div className="flex items-center justify-between mb-6">
+          <p data-anim className="text-white/20 text-[10px] tracking-[0.5em] uppercase">
+            Cart
+          </p>
+          <Link to="/cart" data-anim className="text-white/20 text-[10px] tracking-[0.3em] uppercase hover:text-white/50 transition-colors">
+            View Cart →
+          </Link>
         </div>
 
-        {/* Order Row 2 */}
-        <div
-          data-anim
-          className="border-b border-white/[0.06] py-5 flex items-center gap-8"
-        >
-          <span className="text-white/30 text-xs tracking-[0.2em] w-32 shrink-0 tabular-nums">
-            NR-2025-0038
-          </span>
-          <span className="text-white/60 font-light flex-1 text-sm tracking-[0.03em]">
-            MacBook Pro 16" M4 Max — Space Black 1TB
-          </span>
-          <span className="text-white/50 border border-white/20 px-3 py-0.5 text-[9px] tracking-[0.3em] uppercase shrink-0">
-            Delivered
-          </span>
-          <span className="text-white/20 text-xs text-right shrink-0 tabular-nums">
-            02 May 2025
-          </span>
-        </div>
+        {cartItems.length === 0 ? (
+          <p data-anim className="text-white/20 text-xs tracking-[0.2em] py-4">
+            No items in cart
+          </p>
+        ) : (
+          cartItems.map(({ product, variant, qty }, i) => (
+            <div
+              key={i}
+              data-anim
+              className="border-b border-white/[0.06] py-5 flex items-center gap-8"
+            >
+              <span className="text-white/60 font-light flex-1 text-sm tracking-[0.03em]">
+                {product.name}{variant ? ` — ${variant}` : ''}
+              </span>
+              <span className="text-white/30 text-xs shrink-0">Qty {qty}</span>
+              <span className="text-white/50 text-xs font-mono shrink-0">{product.price}</span>
+            </div>
+          ))
+        )}
       </div>
 
       {/* ── Account Details ── */}
@@ -267,7 +251,7 @@ export default function AccountPage() {
             Member Since
           </span>
           <span className="text-white/50 text-sm font-light tracking-[0.05em]">
-            2024
+            {user?.createdAt ? new Date(user.createdAt).getFullYear() : '—'}
           </span>
         </div>
       </div>
