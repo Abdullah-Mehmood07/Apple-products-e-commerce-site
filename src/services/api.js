@@ -33,11 +33,14 @@ export const authAPI = {
 
 // ── Products ────────────────────────────────────────────────────
 export const productsAPI = {
-  getAll: (params = {}) => {
+  getAll:  (params = {}) => {
     const q = new URLSearchParams(params).toString()
     return request('GET', `/api/products${q ? `?${q}` : ''}`)
   },
-  getById: (id) => request('GET', `/api/products/${id}`),
+  getById: (id)       => request('GET',    `/api/products/${id}`),
+  create:  (data)     => request('POST',   '/api/products', data),
+  update:  (id, data) => request('PUT',    `/api/products/${id}`, data),
+  remove:  (id)       => request('DELETE', `/api/products/${id}`),
 }
 
 // ── Cart ────────────────────────────────────────────────────────
@@ -50,9 +53,10 @@ export const cartAPI = {
 
 // ── Orders ─────────────────────────────────────────────────────
 export const ordersAPI = {
-  getAll:  ()     => request('GET',  '/api/orders'),
-  getById: (id)   => request('GET',  `/api/orders/${id}`),
-  create:  (data) => request('POST', '/api/orders', data),
+  getAll:        ()             => request('GET',   '/api/orders'),
+  getById:       (id)           => request('GET',   `/api/orders/${id}`),
+  create:        (data)         => request('POST',  '/api/orders', data),
+  updateStatus:  (id, status)   => request('PUT',   `/api/orders/${id}/status`, { status }),
 }
 
 // ── Wishlist ────────────────────────────────────────────────────

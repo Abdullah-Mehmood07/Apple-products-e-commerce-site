@@ -29,6 +29,22 @@ export default async function routes(fastify) {
     return reply.send({ order });
   });
 
+  // PUT /:id/status — admin updates order status
+  fastify.put('/:id/status', { preHandler: [fastify.adminOnly] }, async (request, reply) => {
+    const { status } = request.body
+    const allowed = ['pending', 'processing', 'shipped', 'delivered', 'cancelled']
+    if (!allowed.includes(status)) {
+      return reply.code(400).send({ error: 'Invalid status.' })
+    }
+    const order = await Order.findByIdAndUpdate(
+      request.params.id,
+      { status },
+      { new: true }
+    ).populate('items.product').populate('user', 'name email')
+    if (!order) return reply.code(404).send({ error: 'Order not found.' })
+    return reply.send({ order })
+  })
+
   // POST / — create a new order and clear the user's cart
   fastify.post('/', { preHandler: [fastify.authenticate] }, async (request, reply) => {
     const { items, delivery, paymentMethod, total } = request.body ?? {};
