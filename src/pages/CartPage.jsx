@@ -1,16 +1,10 @@
-import { useState, useRef, useEffect } from 'react'
+import { useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
-import { PRODUCTS } from '../data/products'
-
-// Sample cart state — in a real app this comes from context/store
-const INITIAL_CART = [
-  { product: PRODUCTS[0], variant: 'Obsidian', qty: 1 },
-  { product: PRODUCTS[2], variant: 'Stealth',  qty: 1 },
-]
+import { useCart } from '../context/CartContext'
 
 export default function CartPage() {
-  const [items, setItems] = useState(INITIAL_CART)
+  const { items, removeFromCart, updateQty, cartTotal } = useCart()
   const navigate = useNavigate()
   const pageRef = useRef(null)
 
@@ -21,21 +15,6 @@ export default function CartPage() {
       { opacity: 1, duration: 0.5, ease: 'power2.out' }
     )
   }, [])
-
-  const updateQty = (i, delta) => {
-    setItems(prev => prev.map((item, idx) => {
-      if (idx !== i) return item
-      const next = item.qty + delta
-      return next < 1 ? null : { ...item, qty: next }
-    }).filter(Boolean))
-  }
-
-  const remove = (i) => setItems(prev => prev.filter((_, idx) => idx !== i))
-
-  const subtotal = items.reduce((sum, { product, qty }) => {
-    const n = parseFloat(product.price.replace(/[$,]/g, ''))
-    return sum + n * qty
-  }, 0)
 
   const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0 })
 
@@ -126,7 +105,7 @@ export default function CartPage() {
 
                 {/* Remove */}
                 <button
-                  onClick={() => remove(i)}
+                  onClick={() => removeFromCart(i)}
                   className="shrink-0 text-white/20 hover:text-white/60 transition-colors"
                   aria-label="Remove"
                 >
@@ -162,7 +141,7 @@ export default function CartPage() {
             <div className="px-6 py-5 border-b border-white/[0.06]">
               <div className="flex items-center justify-between">
                 <span className="text-white/30 text-xs tracking-[0.2em] uppercase">Subtotal</span>
-                <span className="text-white/70 text-base font-light">{fmt(subtotal)}</span>
+                <span className="text-white/70 text-base font-light">{fmt(cartTotal)}</span>
               </div>
               <div className="flex items-center justify-between mt-2">
                 <span className="text-white/20 text-xs tracking-[0.2em] uppercase">Shipping</span>

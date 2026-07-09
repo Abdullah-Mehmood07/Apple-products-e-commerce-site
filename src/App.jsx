@@ -32,6 +32,13 @@ import ShippingPage      from './pages/ShippingPage'
 import FaqPage           from './pages/FaqPage'
 import AuthenticityPage  from './pages/AuthenticityPage'
 
+// Search
+import SearchPage        from './pages/SearchPage'
+
+// Auth & Wishlist
+import LoginPage         from './pages/LoginPage'
+import WishlistPage      from './pages/WishlistPage'
+
 // Checkout
 import CheckoutPage      from './pages/CheckoutPage'
 
@@ -68,6 +75,13 @@ export default function App() {
         <Route path="/account/orders"    element={<OrderHistoryPage />} />
         <Route path="/sizing"            element={<SizingGuidePage />} />
         <Route path="/gift-cards"        element={<GiftCardsPage />} />
+
+        {/* Search */}
+        <Route path="/search"            element={<SearchPage />} />
+
+        {/* Auth & Wishlist */}
+        <Route path="/login"             element={<LoginPage />} />
+        <Route path="/wishlist"          element={<WishlistPage />} />
 
         {/* Support */}
         <Route path="/checkout"          element={<CheckoutPage />} />
