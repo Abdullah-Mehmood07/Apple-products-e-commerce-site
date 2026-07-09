@@ -9,7 +9,7 @@ const PRODUCTS = [
     id: 'airpods-max',
     name: 'AirPods Max',
     tagline: 'Over-ear headphones, reimagined',
-    imageSrc: 'https://www.apple.com/v/airpods-max/k/images/meta/airpods-max_overview__c2mz40a3bugm_og.png',
+    imageSrc: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-max-compare-202409?wid=420&hei=500&fmt=jpeg&qlt=90&.v=MGJ3WGNoS1hJZng5ZTNiUkNNckE1WUNLYUZJYzNlb2M5YWlUSmxDUFM0VU1zMnAyYWJvaWNXR0hyZHB2dmJDMmdsbGZlRHV0Q3JlbHJxWXRlWjZpMnFLMWZobVVoS25GeGxET3FhTGFDUFE',
     price: '$549',
     specs: [
       { label: 'Driver',   value: '40 mm Apple-designed' },
@@ -23,7 +23,7 @@ const PRODUCTS = [
     id: 'iphone-16-pro-max',
     name: 'iPhone 16 Pro Max',
     tagline: 'A18 Pro. Built for Apple Intelligence.',
-    imageSrc: 'https://www.apple.com/v/iphone/home/cj/images/meta/iphone__bh930eyjnj0i_og.png',
+    imageSrc: 'https://www.apple.com/v/iphone/home/cj/images/overview/select/iphone_16__b6tkv86m2gc2_large.jpg',
     price: '$1,199',
     specs: [
       { label: 'Chip',     value: 'A18 Pro (3nm)' },
@@ -37,7 +37,7 @@ const PRODUCTS = [
     id: 'macbook-pro-16-m4-max',
     name: 'MacBook Pro 16"',
     tagline: 'M4 Max. Supercharged for pros.',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/meta/macbook-pro__difvbgz1plsi_og.png',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_hero_endframe__gc89p7dw1syi_large.jpg',
     price: '$3,499',
     specs: [
       { label: 'Chip',     value: 'Apple M4 Max' },

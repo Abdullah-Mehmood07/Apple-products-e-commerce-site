@@ -18,7 +18,7 @@ const products = [
     badge: 'EPIC',
     badgeColor: '#A855F7',
     accentHue: '168,85,247',
-    imageSrc: 'https://www.apple.com/v/airpods-max/k/images/meta/airpods-max_overview__c2mz40a3bugm_og.png',
+    imageSrc: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-max-compare-202409?wid=420&hei=500&fmt=jpeg&qlt=90&.v=MGJ3WGNoS1hJZng5ZTNiUkNNckE1WUNLYUZJYzNlb2M5YWlUSmxDUFM0VU1zMnAyYWJvaWNXR0hyZHB2dmJDMmdsbGZlRHV0Q3JlbHJxWXRlWjZpMnFLMWZobVVoS25GeGxET3FhTGFDUFE',
     videoSrc: '',
     stock: 80,
     specs: [
@@ -44,7 +44,7 @@ const products = [
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
     accentHue: '255,215,0',
-    imageSrc: 'https://www.apple.com/v/iphone/home/cj/images/meta/iphone__bh930eyjnj0i_og.png',
+    imageSrc: 'https://www.apple.com/v/iphone/home/cj/images/overview/select/iphone_16__b6tkv86m2gc2_large.jpg',
     videoSrc: '',
     stock: 200,
     specs: [
@@ -70,7 +70,7 @@ const products = [
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
     accentHue: '255,215,0',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/meta/macbook-pro__difvbgz1plsi_og.png',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_hero_endframe__gc89p7dw1syi_large.jpg',
     videoSrc: '',
     stock: 50,
     specs: [
@@ -96,7 +96,7 @@ const products = [
     badge: 'RARE',
     badgeColor: '#3B82F6',
     accentHue: '59,130,246',
-    imageSrc: 'https://www.apple.com/v/apple-vision-pro/k/images/meta/apple-vision-pro-us__f28gp8ey4vam_og.png',
+    imageSrc: 'https://www.apple.com/v/apple-vision-pro/k/images/overview/hero/hero__cvgr5aj1ttsi_large.jpg',
     videoSrc: '',
     stock: 30,
     specs: [
@@ -122,7 +122,7 @@ const products = [
     badge: 'EPIC',
     badgeColor: '#10B981',
     accentHue: '16,185,129',
-    imageSrc: 'https://www.apple.com/v/ipad-pro/aw/images/meta/ipad-pro_overview__bu4cql27diaa_og.png',
+    imageSrc: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-compare-header-pro-202405?wid=392&hei=398&fmt=png-alpha&.v=bk5Ha2llcUlIczRSRUt0WDVzK2I3aEpsdjhCN0cycWFLRklRalhsdmV1Y1k2Q3FubUg1cC93VlMzQkExalhMSzAzOVFHb3N0MkVmS01ZcFh0d1Y4R21yc3hpVFRmZnBDMzlsazg4c2M0Vk0',
     videoSrc: '',
     stock: 100,
     specs: [
@@ -148,7 +148,7 @@ const products = [
     badge: 'RARE',
     badgeColor: '#F97316',
     accentHue: '249,115,22',
-    imageSrc: 'https://www.apple.com/v/studio-display-xdr/b/images/meta/studio_display_xdr__dvvwjvcv36uu_og.png',
+    imageSrc: 'https://www.apple.com/v/studio-display-xdr/b/images/overview/design/design_pf__edgw99a5y5yu_large.jpg',
     videoSrc: '',
     stock: 25,
     specs: [
