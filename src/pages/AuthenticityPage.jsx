@@ -72,7 +72,7 @@ export default function AuthenticityPage() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="1.5" className="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12" /></svg>
                 <div>
                   <p className="text-green-400 text-xs tracking-[0.3em] uppercase">Verified Authentic</p>
-                  <p className="text-white/40 text-xs mt-1">Serial {serial.toUpperCase()} — Sennheiser HD 800 S // Black</p>
+                  <p className="text-white/40 text-xs mt-1">Serial {serial.toUpperCase()} — iPhone 16 Pro Max // Black Titanium</p>
                   <p className="text-white/25 text-xs mt-0.5">Assembled: Berlin Atelier, 14 Mar 2025 · Technician: K. Müller</p>
                 </div>
               </>

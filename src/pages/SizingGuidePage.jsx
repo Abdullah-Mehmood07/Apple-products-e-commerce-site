@@ -9,116 +9,114 @@ gsap.registerPlugin(ScrollTrigger)
 
 const AUDIO_DATA = {
   label: 'Audio',
-  intro: 'The Sennheiser HD 800 S is an open-back reference headphone designed for home listening and studio monitoring. It uses a standard 6.35 mm (¼") stereo jack with an included 3.5 mm adapter.',
+  intro: 'AirPods Max deliver premium over-ear audio with Apple H2 chip, Adaptive Transparency, and Personalized Spatial Audio. They pair instantly with any Apple device signed into your Apple ID.',
   tables: [
     {
-      title: 'HD 800 S — Cable & Connection',
-      headers: ['Connector', 'Standard', 'Cable Length', 'Notes'],
+      title: 'AirPods Max — Device Compatibility',
+      headers: ['Device', 'Chip Required', 'Spatial Audio', 'Auto Switch'],
       rows: [
-        ['6.35 mm TRS', 'Standard stereo', '3.0 m', 'Included — primary cable'],
-        ['3.5 mm TRS', 'Portable use', '3.0 m', 'Included — via adapter'],
-        ['4.4 mm TRRRS', 'Balanced', '3.0 m', 'Optional upgrade cable'],
-        ['XLR 4-pin', 'Balanced', '3.0 m', 'Optional upgrade cable'],
+        ['iPhone 12 or later', 'A14+', 'Personalized', 'Yes'],
+        ['iPad Pro M1 or later', 'M1+', 'Personalized', 'Yes'],
+        ['MacBook Pro M1 or later', 'M1+', 'Yes', 'Yes'],
+        ['Apple TV 4K (3rd gen)', 'A15+', 'Yes', 'No'],
       ],
     },
     {
-      title: 'HD 800 S — Amplifier Pairing Guide',
-      headers: ['Output Impedance', 'Compatibility', 'Recommended Gain', 'Notes'],
+      title: 'AirPods Max — Noise Control Modes',
+      headers: ['Mode', 'Description', 'Best Use', 'Activation'],
       rows: [
-        ['< 10 Ω', 'Ideal', 'Low', 'Best damping factor'],
-        ['10 – 30 Ω', 'Good', 'Low–Medium', 'Minor tonal shift'],
-        ['30 – 100 Ω', 'Acceptable', 'Medium', 'Slightly warm tonal shift'],
-        ['> 100 Ω', 'Not recommended', 'High', 'Noticeable colouration'],
+        ['Active Noise Cancellation', 'Blocks external sound', 'Focus, commute', 'Crown press or Control Centre'],
+        ['Adaptive Transparency', 'Natural pass-through', 'Conversations', 'Crown press or Control Centre'],
+        ['Off', 'No processing', 'Low-battery use', 'Control Centre'],
       ],
     },
     {
-      title: 'HD 800 S — Ergonomic Specs',
-      headers: ['Metric', 'Value', 'Notes'],
+      title: 'AirPods Max — Battery Reference',
+      headers: ['Usage', 'Battery Life', 'Charge Time (0–100%)', 'Notes'],
       rows: [
-        ['Driver size', '56 mm ring radiator', 'Largest dynamic driver on market'],
-        ['Headband pressure', 'Low (~ 2.5 N)', 'Optimised for long sessions'],
-        ['Ear cup depth', '20 mm', 'Fits most ear sizes without contact'],
-        ['Weight (bare)', '330 g', 'Excluding cable'],
+        ['ANC on, audio', '30 hours', '~2 hours (USB-C)', 'Lightning model: same life'],
+        ['Transparency on, audio', '30 hours', '~2 hours', 'Identical to ANC life'],
+        ['5 min quick charge', '1.5 hours playback', '—', 'Emergency top-up'],
+        ['Smart Case', 'Extends standby', '—', 'Ultra-low power mode'],
       ],
     },
   ],
 }
 
-const INPUT_DATA = {
-  label: 'Input',
-  intro: 'The HHKB Professional Hybrid Type-S uses a 60% layout with Topre electrostatic capacitive switches. Its compact footprint and DIP-switch programmability make it ideal for any desk setup.',
+const DEVICES_DATA = {
+  label: 'Devices',
+  intro: 'iPhone 16 Pro Max is powered by the A18 Pro chip on 3nm. It introduces Camera Control — a dedicated hardware button for the camera — and is the first iPhone built for Apple Intelligence.',
   tables: [
     {
-      title: 'HHKB Pro Hybrid — Layout Reference',
-      headers: ['Key Count', 'Layout', 'Fn Layers', 'Notes'],
+      title: 'iPhone 16 Pro Max — Storage & Memory',
+      headers: ['Storage', 'Starting Price', 'RAM', 'Notes'],
       rows: [
-        ['60 keys', '60% compact', '1 Fn layer', 'No function row, no numpad'],
-        ['Delete key', 'Top-right position', 'Remappable', 'UNIX layout heritage'],
-        ['Control key', 'Caps Lock position', 'Via DIP sw. 3', 'Preferred by programmers'],
-        ['Meta / Alt', 'Diamond layout', 'Remappable', 'Ergonomic thumb reach'],
+        ['256 GB', '$1,199', '8 GB', 'Base configuration'],
+        ['512 GB', '$1,399', '8 GB', 'Recommended for video pros'],
+        ['1 TB', '$1,599', '8 GB', 'Maximum storage'],
       ],
     },
     {
-      title: 'HHKB Pro Hybrid — Connectivity',
-      headers: ['Mode', 'Protocol', 'Devices', 'Notes'],
+      title: 'iPhone 16 Pro Max — Camera System',
+      headers: ['Camera', 'Resolution', 'Aperture', 'Feature'],
       rows: [
-        ['Wired', 'USB-C', '1', 'Latency < 1 ms'],
-        ['Bluetooth', 'BT 4.2', 'Up to 4', 'Switch with Fn + Control + 1–4'],
-        ['Battery', 'AA × 2', '—', '~3 months typical use'],
-        ['Power switch', 'Hardware', '—', 'Extends battery life'],
+        ['Main (Fusion)', '48 MP', 'f/1.78', 'Sensor-shift OIS 2nd gen'],
+        ['Ultra Wide', '48 MP', 'f/2.2', 'Macro photography'],
+        ['Telephoto', '12 MP', 'f/2.8', '5× optical zoom (120mm equiv.)'],
+        ['Front (TrueDepth)', '12 MP', 'f/1.9', 'Autofocus, 4K 60fps'],
       ],
     },
     {
-      title: 'HHKB Pro Hybrid — DIP Switch Settings',
-      headers: ['Switch', 'OFF (default)', 'ON', 'Use Case'],
+      title: 'iPhone 16 Pro Max — Connectivity',
+      headers: ['Standard', 'Speed', 'Use Case', 'Notes'],
       rows: [
-        ['SW1', 'Delete = Delete', 'Delete = BS', 'Windows/Linux preference'],
-        ['SW2', 'LMeta active', 'LMeta disabled', 'Mac layout'],
-        ['SW3', 'CapsLock = CapsLock', 'CapsLock = Control', 'Programmer layout'],
-        ['SW6', 'Bluetooth ON', 'Wired-only mode', 'Disable BT for security'],
+        ['USB 3 via USB-C', '10 Gbps', 'File transfer, video', 'Pro video offload'],
+        ['Wi-Fi 7', '~5.8 Gbps', 'Home network', 'First iPhone with Wi-Fi 7'],
+        ['Bluetooth 5.3', '—', 'Accessories', 'AirPods, keyboards'],
+        ['UWB (Ultra Wideband)', '—', 'AirDrop, Precision Finding', 'Second-gen chip'],
       ],
     },
   ],
 }
 
-const OPTICS_DATA = {
-  label: 'Optics',
-  intro: 'The Sony Alpha 7R V uses the Sony E-Mount (FE) system with an 18 mm flange distance. Compatible natively with all Sony FE lenses, and via adapters with Canon EF, Nikon F, Leica M, and most legacy mounts.',
+const VISION_DATA = {
+  label: 'Vision',
+  intro: 'Apple Vision Pro is a spatial computer. Its dual M2 + R1 chip architecture separates general computing (M2) from real-time sensor processing (R1), ensuring the display updates in under 12ms — imperceptible to the human eye.',
   tables: [
     {
-      title: 'Alpha 7R V — Lens Mount Compatibility',
-      headers: ['Mount', 'Adapter', 'AF Support', 'Notes'],
+      title: 'Apple Vision Pro — Display Specs',
+      headers: ['Spec', 'Value', 'Comparison', 'Notes'],
       rows: [
-        ['Sony FE (native)', 'None', 'Full Phase-detect', 'Recommended'],
-        ['Canon EF / EF-S', 'Sigma MC-11', 'Full via adapter', 'Full AF with compatible adapters'],
-        ['Nikon F / G', 'Techart TZE-01', 'Full via adapter', 'AF speed varies by lens'],
-        ['Leica M', 'Novoflex LEM/SAN', 'Manual only', 'Focus peaking + magnify assist'],
+        ['Total pixels', '23 million', 'More than 4K TV', 'Micro-OLED per eye'],
+        ['Pixels per eye', '11.5M', '~4K per eye', 'Foveated rendering'],
+        ['Refresh rate', 'Up to 100Hz', '—', 'Matched to content'],
+        ['Optical system', 'Custom lenses', '—', 'Prescription inserts available'],
       ],
     },
     {
-      title: 'Alpha 7R V — Sensor Crop Modes',
-      headers: ['Mode', 'Resolution', 'Crop Factor', 'Use Case'],
+      title: 'Apple Vision Pro — Fit Guide',
+      headers: ['Component', 'Options', 'How to Choose', 'Notes'],
       rows: [
-        ['Full Frame', '61 MP', '1.0×', 'Maximum resolution'],
-        ['APS-C / Super 35', '26 MP', '1.5×', 'APS-C lenses, extra reach'],
-        ['4K Oversampled', '12 MP equiv.', '1.0×', 'Best video quality'],
-        ['1.5× Clear Image Zoom', '26 MP', '1.5×', 'Digital reach, no hard crop'],
+        ['Light Seal', 'Solo Knit / Dual Loop', 'Comfort preference', 'Both included'],
+        ['Light Seal Cushion', 'XS / S / M / L / XL', 'Face shape', 'Try in-store'],
+        ['Head Band', 'S / M / L', 'Head circumference', 'Measured at temples'],
+        ['ZEISS Optical Inserts', 'Prescription', 'Prescription required', 'Ordered separately'],
       ],
     },
     {
-      title: 'Alpha 7R V — Filter Thread Reference',
-      headers: ['Filter Size', 'Common FE Lenses', 'Notes'],
+      title: 'Apple Vision Pro — Battery & Power',
+      headers: ['Mode', 'Duration', 'Charge', 'Notes'],
       rows: [
-        ['67 mm', '28-70mm OSS kit', 'Most common thread'],
-        ['72 mm', '35mm f/1.4 GM', 'Mid-size prime'],
-        ['77 mm', '24-70mm f/2.8 GM II', 'Workhorse zoom'],
-        ['82 mm', '16-35mm f/2.8 GM', 'Ultra-wide zoom'],
+        ['General use', 'Up to 2 hours', 'External battery pack', 'Tethered — not on device'],
+        ['Video playback', 'Up to 2.5 hours', 'External battery pack', '—'],
+        ['Plugged in', 'Unlimited', 'USB-C cable to Mac', 'Full compute available'],
+        ['Battery recharge', '~1.5 hours', '—', 'MagSafe-style connector'],
       ],
     },
   ],
 }
 
-const SECTIONS = [AUDIO_DATA, INPUT_DATA, OPTICS_DATA]
+const SECTIONS = [AUDIO_DATA, DEVICES_DATA, VISION_DATA]
 
 function TableBlock({ data }) {
   const blockRef = useRef(null)
