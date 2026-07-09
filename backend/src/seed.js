@@ -70,7 +70,7 @@ const products = [
     badge: 'LEGENDARY',
     badgeColor: '#FFD700',
     accentHue: '255,215,0',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_hero_endframe__gc89p7dw1syi_large.jpg',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_colors_silver__doa20s4tupaq_large.jpg',
     videoSrc: '',
     stock: 50,
     specs: [
@@ -122,7 +122,7 @@ const products = [
     badge: 'EPIC',
     badgeColor: '#10B981',
     accentHue: '16,185,129',
-    imageSrc: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-compare-header-pro-202405?wid=392&hei=398&fmt=png-alpha&.v=bk5Ha2llcUlIczRSRUt0WDVzK2I3aEpsdjhCN0cycWFLRklRalhsdmV1Y1k2Q3FubUg1cC93VlMzQkExalhMSzAzOVFHb3N0MkVmS01ZcFh0d1Y4R21yc3hpVFRmZnBDMzlsazg4c2M0Vk0',
+    imageSrc: 'https://www.apple.com/v/ipad-pro/aw/images/overview/design/design_hero_startframe__eoh5o859u72a_large.png',
     videoSrc: '',
     stock: 100,
     specs: [

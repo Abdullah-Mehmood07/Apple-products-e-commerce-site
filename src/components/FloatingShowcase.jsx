@@ -37,7 +37,7 @@ const PRODUCTS = [
     id: 'macbook-pro-16-m4-max',
     name: 'MacBook Pro 16"',
     tagline: 'M4 Max. Supercharged for pros.',
-    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_hero_endframe__gc89p7dw1syi_large.jpg',
+    imageSrc: 'https://www.apple.com/v/macbook-pro/ax/images/overview/product-viewer/pv_colors_silver__doa20s4tupaq_large.jpg',
     price: '$3,499',
     specs: [
       { label: 'Chip',     value: 'Apple M4 Max' },
