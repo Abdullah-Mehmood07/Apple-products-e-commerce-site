@@ -65,8 +65,9 @@ export default function ProductPage() {
         {/* ── Left: Visual ─────────────────────────────────────────── */}
         <div
           ref={imageRef}
-          className="sticky top-24 flex items-center justify-center"
+          className="sticky top-24 flex items-center justify-center overflow-hidden"
           style={{
+            position: 'relative',
             minHeight: 520,
             background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(${product.accentHue},0.07) 0%, transparent 70%)`,
             border: '1px solid rgba(255,255,255,0.05)',
@@ -105,7 +106,7 @@ export default function ProductPage() {
           {/* Real image */}
           <img src={product.imageSrc} alt={product.name}
             className="absolute inset-0 w-full h-full object-contain p-12"
-            style={{ opacity: 0, transition: 'opacity 0.8s' }}
+            style={{ opacity: 0, transition: 'opacity 0.8s', mixBlendMode: 'luminosity' }}
             onLoad={e => { e.currentTarget.style.opacity = 1 }}
             onError={e => { e.currentTarget.style.display = 'none' }}
           />
