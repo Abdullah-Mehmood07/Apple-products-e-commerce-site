@@ -193,7 +193,7 @@ export default function HeroVideoScrub() {
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
             videoReady && !videoError ? 'opacity-100' : 'opacity-0'
           }`}
-          src="https://cdn.coverr.co/videos/coverr-blurry-brooklyn-bridge-6196/1080p.mp4"
+          src="https://cdn.coverr.co/videos/coverr-an-iphone-filming-in-a-shop-5982/1080p.mp4"
           muted
           playsInline
           preload="auto"
