@@ -187,13 +187,13 @@ export default function HeroVideoScrub() {
       {/* ── Sticky viewport pin ─────────────────────────────────── */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
 
-        {/* Video — points to /assets/store-walkthrough.mp4 */}
+        {/* Video — Coverr Brooklyn Bridge bokeh (dark, cinematic) */}
         <video
           ref={videoRef}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
             videoReady && !videoError ? 'opacity-100' : 'opacity-0'
           }`}
-          src="/assets/store-walkthrough.mp4"
+          src="https://cdn.coverr.co/videos/coverr-blurry-brooklyn-bridge-6196/1080p.mp4"
           muted
           playsInline
           preload="auto"
