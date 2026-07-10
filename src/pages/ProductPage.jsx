@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { PRODUCTS } from '../data/products'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
+import { useWishlist } from '../context/WishlistContext'
 
 export default function ProductPage() {
   const { id } = useParams()
@@ -13,6 +14,7 @@ export default function ProductPage() {
   const [selectedVariant, setSelectedVariant] = useState(0)
   const { addToCart } = useCart()
   const { showToast } = useToast()
+  const { addToWishlist, removeFromWishlist, isWishlisted } = useWishlist()
   const heroRef    = useRef(null)
   const contentRef = useRef(null)
   const imageRef   = useRef(null)
@@ -208,12 +210,25 @@ export default function ProductPage() {
               Add to Cart
             </button>
             <button
-              className="w-full py-4 text-xs tracking-[0.4em] uppercase transition-all duration-300"
-              style={{ border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.4)' }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)'; e.currentTarget.style.color = 'rgba(255,255,255,0.8)' }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.color = 'rgba(255,255,255,0.4)' }}
+              onClick={() => {
+                if (isWishlisted(product.id)) {
+                  removeFromWishlist(product.id)
+                  showToast(`${product.name} removed from favourites`, 'info')
+                } else {
+                  addToWishlist(product)
+                  showToast(`${product.name} added to favourites`, 'success')
+                }
+              }}
+              className="w-full py-4 text-xs tracking-[0.4em] uppercase transition-all duration-300 flex items-center justify-center gap-2"
+              style={{
+                border: isWishlisted(product.id) ? '1px solid rgba(255,255,255,0.3)' : '1px solid rgba(255,255,255,0.1)',
+                color:  isWishlisted(product.id) ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.4)',
+              }}
             >
-              Request Private Preview
+              <svg width="12" height="12" viewBox="0 0 24 24" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              {isWishlisted(product.id) ? 'Saved to Favourites' : 'Add to Favourites'}
             </button>
           </div>
 
