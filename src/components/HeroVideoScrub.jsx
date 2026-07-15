@@ -6,11 +6,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-/**
- * Shown when the video asset is absent or fails to load.
- * Renders a full-viewport deep-black gradient with a breathing
- * grid pattern and pulsing noise so the section looks intentional.
- */
 function VideoFallback() {
   return (
     <div className="absolute inset-0 overflow-hidden">
@@ -54,9 +49,6 @@ function VideoFallback() {
   )
 }
 
-/**
- * Scroll-progress indicator bar at the bottom of the hero.
- */
 function ScrollProgressBar({ progressRef }) {
   return (
     <div className="absolute bottom-0 left-0 right-0 h-px bg-white/10">
@@ -116,7 +108,6 @@ export default function HeroVideoScrub() {
         },
       })
 
-      // Headline fades in then out
       tl.fromTo(
         headlineRef.current,
         { opacity: 0, y: 40, letterSpacing: '0.4em' },
@@ -125,7 +116,6 @@ export default function HeroVideoScrub() {
       )
         .to(headlineRef.current, { opacity: 0, y: -30, duration: 0.25 }, 0.6)
 
-      // Sub-line mirrors headline with a slight delay
       tl.fromTo(
         sublineRef.current,
         { opacity: 0, y: 20 },
@@ -134,7 +124,6 @@ export default function HeroVideoScrub() {
       )
         .to(sublineRef.current, { opacity: 0, y: -20, duration: 0.2 }, 0.62)
 
-      // CTA button
       tl.fromTo(
         ctaRef.current,
         { opacity: 0, y: 16 },
@@ -143,10 +132,8 @@ export default function HeroVideoScrub() {
       )
         .to(ctaRef.current, { opacity: 0, y: -16, duration: 0.2 }, 0.64)
 
-      // Scroll indicator fades out early
       tl.to(scrollLineRef.current, { opacity: 0, duration: 0.15 }, 0.1)
 
-      // Progress bar fill
       if (progressRef.current) {
         tl.fromTo(
           progressRef.current,
@@ -160,7 +147,7 @@ export default function HeroVideoScrub() {
     return () => ctx.revert()
   }, [])
 
-  // ── Initial entrance animation (not scroll-driven) ──────────────────────────
+  // ── Initial entrance animation ──────────────────────────────────────────────
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(overlayRef.current, {
@@ -174,26 +161,19 @@ export default function HeroVideoScrub() {
   }, [])
 
   return (
-    /*
-     * The outer section is tall (300vh) so scroll distance maps to
-     * scrub progress. The inner sticky container stays pinned in
-     * the viewport for the full scroll range.
-     */
     <section
       ref={sectionRef}
       className="relative"
       style={{ height: '300vh' }}
     >
-      {/* ── Sticky viewport pin ─────────────────────────────────── */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
 
-        {/* Video — Coverr Brooklyn Bridge bokeh (dark, cinematic) */}
+        {/* Video — set src to a local /public/hero-video.mp4 to enable scrubbing */}
         <video
           ref={videoRef}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
             videoReady && !videoError ? 'opacity-100' : 'opacity-0'
           }`}
-          src="https://cdn.coverr.co/videos/coverr-an-iphone-filming-in-a-shop-5982/1080p.mp4"
           muted
           playsInline
           preload="auto"
@@ -218,7 +198,6 @@ export default function HeroVideoScrub() {
           ref={overlayRef}
           className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
         >
-          {/* Pre-title rule */}
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px w-12 bg-white/30" />
             <span className="text-white/40 text-xs tracking-[0.4em] uppercase">
@@ -227,7 +206,6 @@ export default function HeroVideoScrub() {
             <div className="h-px w-12 bg-white/30" />
           </div>
 
-          {/* Main headline */}
           <h1
             ref={headlineRef}
             className="text-white font-thin text-[clamp(2.5rem,8vw,7rem)] leading-[0.95] tracking-[0.25em] uppercase"
@@ -237,7 +215,6 @@ export default function HeroVideoScrub() {
             <span className="font-extralight">Minimalism</span>
           </h1>
 
-          {/* Sub-line */}
           <p
             ref={sublineRef}
             className="mt-8 text-white/40 text-sm tracking-[0.3em] uppercase max-w-sm"
@@ -246,7 +223,6 @@ export default function HeroVideoScrub() {
             Curated for those who demand perfection
           </p>
 
-          {/* CTA */}
           <button
             ref={ctaRef}
             className="mt-12 group flex items-center gap-4 border border-white/20 hover:border-white/60 px-10 py-4 text-white/70 hover:text-white text-xs tracking-[0.3em] uppercase transition-all duration-500"
